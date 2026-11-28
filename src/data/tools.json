@@ -185,8 +185,8 @@
  },
  {
   "id": "retirer",
-  "fr": "Retirer, contester, signaler",
-  "en": "Revoke, contest, report",
+  "fr": "Retirer, suspendre, contester, signaler",
+  "en": "Revoke, suspend, contest, report",
   "tools": [
    {
     "name": "revoke_mandate",
@@ -204,6 +204,35 @@
     ],
     "en": [
      "The bytes of a revocation for the principal to sign, when it has a registered key."
+    ]
+   },
+   {
+    "name": "suspend_mandate",
+    "fr": [
+     "Dans le code de main depuis le {{f:suspension_since}}, pas encore dans la version {{f:pypi_version}} publiée : une pause, pas une fin. En donnant le mandat, le mandant peut désigner jusqu'à cinq clés publiques Ed25519 autorisées à le suspendre (<code>suspension_keys</code>), par exemple un responsable de la sécurité ou une personne d'astreinte. Une seule de ces clés suffit, avec sa signature, pour suspendre le mandat aussitôt ; elle ne peut pas lever la suspension. Pendant la pause, le mandat et toute sa branche de sous-mandats ne reçoivent plus de jeton ni d'attestation, et aucune action n'est consignée. Profil <code>principal</code>, jamais l'agent.",
+     "Limite connue : les clés sont scellées dans le mandat et couvertes par la signature du mandant, elles se désignent donc à sa création ; un mandat sans clé désignée ne peut pas être suspendu, son mandant peut toujours le révoquer. Comme après une révocation, les jetons et attestations déjà émis restent valables jusqu'à leur fin pour un receveur qui ne revérifie pas. Un mandat révoqué ne se suspend ni ne se reprend : la révocation reste définitive."
+    ],
+    "en": [
+     "In the code on main since {{f:suspension_since_en}}, not yet in the published version {{f:pypi_version}}: a pause, not an end. When granting the mandate, the principal can designate up to five Ed25519 public keys allowed to suspend it (<code>suspension_keys</code>), for example a security officer or an on-call person. Any one of these keys, with its signature, suspends the mandate at once; it cannot lift the suspension. During the pause, the mandate and its whole branch of sub-mandates get no token or attestation, and no action is logged. Profile <code>principal</code>, never the agent.",
+     "Known limit: the keys are sealed in the mandate and covered by the principal's signature, so they are designated when it is created; a mandate without designated keys cannot be suspended, and its principal can still revoke it. As after a revocation, tokens and attestations already issued stay valid until they end for a receiver that does not re-check. A revoked mandate cannot be suspended or resumed: revocation stays final."
+    ]
+   },
+   {
+    "name": "resume_mandate",
+    "fr": [
+     "Lever la suspension. Seul le mandant le fait, toujours avec la signature de sa clé enregistrée (<code>register_principal_key</code>), quel que soit le réglage de l'opérateur : c'est cette signature qui empêche le détenteur d'une clé de suspension de lever sa propre pause. Un mandant sans clé enregistrée ne peut pas reprendre son mandat ; il peut le révoquer et en donner un nouveau. <code>get_proof</code> montre tout l'historique des suspensions."
+    ],
+    "en": [
+     "Lift the suspension. Only the principal does it, always with the signature of its registered key (<code>register_principal_key</code>), whatever the operator's setting: that signature is what keeps the holder of a suspension key from lifting its own pause. A principal without a registered key cannot resume its mandate; it can revoke it and grant a new one. <code>get_proof</code> shows the full history of suspensions."
+    ]
+   },
+   {
+    "name": "prepare_suspension_signature",
+    "fr": [
+     "Les octets d'une suspension, que signe le détenteur d'une clé désignée, ou d'une reprise, que signe le mandant."
+    ],
+    "en": [
+     "The bytes of a suspension, for the holder of a designated key to sign, or of a resumption, for the principal to sign."
     ]
    },
    {
