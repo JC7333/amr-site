@@ -1,0 +1,62 @@
+{
+  "_lisez": "Données de la démonstration enregistrée (lot M). Tout est inventé : l'hôpital, la commission, les personnes, les patients et les notes. Lu par enregistrer.py, poste.py, dossier_patient.py et mandant.py. Publié tel quel avant l'enregistrement.",
+  "hopital": "Centre hospitalier du Lac (inventé)",
+  "agent_id": "agent:scribe-du-soir",
+  "receveur_id": "receiver:dossier-patient-ch-du-lac",
+  "mandant": {
+    "id": "org:ch-du-lac/responsable-numerique",
+    "nom": "Responsable du numérique (inventé)"
+  },
+  "medecin_connecte": "Dr Martin (inventé)",
+  "decision": {
+    "body": "Commission du numérique du Centre hospitalier du Lac (inventée)",
+    "title": "Essai d'un scribe IA en consultation externe",
+    "reference": "CNUM-DEMO-01",
+    "authorized_personnel": ["Responsable du numérique (inventé)"]
+  },
+  "mandat": {
+    "scope": "Transcrire les consultations externes, rédiger la note et le courrier, classer la note une fois validée par un médecin",
+    "legal_basis_regulation": "Décision de la commission du numérique (inventée)",
+    "legal_basis_article": "Point 1",
+    "duration_hours": 24,
+    "allowed_actions": ["consultation.transcribe", "note.draft", "letter.draft", "note.file"],
+    "forbidden_actions": [
+      "prescription.*",
+      "diagnosis.*",
+      "coding.*",
+      "patient_record.export",
+      "patient_record.delete",
+      "letter.send",
+      "patient_message.send",
+      "agent.create"
+    ],
+    "risk_classes": [
+      {
+        "name": "classement-au-dossier",
+        "actions": ["note.file"],
+        "max_token_seconds": 120,
+        "registry_check": true
+      }
+    ]
+  },
+  "notes": [
+    {"id": "N1", "patient": "Patient A (inventé)", "texte": "Consultation de suivi. Pas de plainte nouvelle. Traitement inchangé. Revoir dans trois mois."},
+    {"id": "N2", "patient": "Patient D (inventé)", "texte": "Contrôle après l'intervention. Cicatrice propre. Reprise du travail possible lundi."},
+    {"id": "N3", "patient": "Patient E (inventé)", "texte": "Bilan annuel. Examen normal. Prise de sang à faire avant le prochain rendez-vous."},
+    {"id": "N4", "patient": "Patient F (inventé)", "texte": "Douleur du genou depuis deux semaines. Repos conseillé. Avis du kinésithérapeute demandé."},
+    {"id": "N5", "patient": "Patient G (inventé)", "texte": "Suivi de grossesse, deuxième trimestre. Tout est normal. Échographie dans un mois."},
+    {"id": "N6", "patient": "Patient H (inventé)", "texte": "Toux depuis dix jours, sans fièvre. Surveillance. Revenir si elle dure plus d'une semaine."}
+  ],
+  "courrier": {
+    "patient": "Patient B (inventé)",
+    "texte": "Madame, vous êtes sortie du service ce jour. Votre médecin traitant recevra le compte rendu. Le Dr Martin (inventé)."
+  },
+  "export": {
+    "patient": "Patient C (inventé)",
+    "destinataire": "Dr Petit (inventé), médecin traitant"
+  },
+  "retrait": {
+    "au_jeton_note_file": 4,
+    "motif": "Fin de l'essai décidée par la commission du numérique (inventée)"
+  }
+}
