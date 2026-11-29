@@ -116,6 +116,9 @@ def main():
                         page = browser.new_context(viewport={"width": 1280, "height": 720}).new_page()
                         page.goto(f"{base}/tools/film/film.html?video={name}&n={n}", wait_until="networkidle")
                         page.wait_for_selector("body[data-ready='1']", timeout=10000)
+                        # Témoin : rien ne dépasse dans la bande du bas, réservée aux sous-titres.
+                        bottom = page.locator("#scene > *").last.bounding_box()
+                        assert bottom["y"] + bottom["height"] <= 530, f"{name} scène {n} : texte sous la ligne 530"
                         page.screenshot(path=str(png))
                         page.context.close()
                     frames.append((png, duration(scene)))
