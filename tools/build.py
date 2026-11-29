@@ -44,59 +44,59 @@ FACTS["demo_revoked_id"] = DEMO["revoked_mandate_id"]
 # id, langue, fichier de sortie, source, clé de menu, forme, titre, description
 PAGES = [
     ("home", "fr", "index.html", "fr/index.html", "", "plain",
-     "AMR : pas de mandat valide, pas d'action",
-     "AMR est un registre open source où un agent IA ne peut rien faire tant qu'une personne ou un organe ne l'a pas autorisé par écrit. Un tiers le vérifie en quelques secondes."),
+     "mandatia : pas de mandat valide, pas d'action",
+     "mandatia est un registre open source où un agent IA ne peut rien faire tant qu'une personne ou un organe ne l'a pas autorisé par écrit. Un tiers le vérifie en un instant."),
     ("home", "en", "en/index.html", "en/index.html", "", "plain",
-     "AMR: no valid mandate, no action",
-     "AMR is an open-source registry where an AI agent can do nothing until a person or a body has authorized it in writing. A third party checks it in seconds."),
+     "mandatia: no valid mandate, no action",
+     "mandatia is an open-source registry where an AI agent can do nothing until a person or a body has authorized it in writing. A third party checks it in seconds."),
     ("verify", "fr", "verifier.html", "fr/verifier.html", "verify", "plain",
-     "Vérifier un mandat | AMR",
+     "Vérifier un mandat | mandatia",
      "Vérifiez dans votre navigateur un mandat du registre de démonstration : qui l'a signé, son périmètre, son statut. Sans compte, sans rien envoyer."),
     ("verify", "en", "en/verify.html", "en/verify.html", "verify", "plain",
-     "Verify a mandate | AMR",
+     "Verify a mandate | mandatia",
      "Check a mandate of the demonstration registry in your browser: who signed it, its perimeter, its status. No account, nothing sent."),
     ("templates", "fr", "gabarits.html", "fr/gabarits.html", "templates", "plain",
-     "Gabarits de mandat par métier | AMR",
-     "Cinq mandats types écrits dans le code d'AMR : santé, recrutement, crédit, assurance vie et santé, service client. Ce que l'agent peut faire, ce qu'il ne peut jamais faire."),
+     "Gabarits de mandat par métier | mandatia",
+     "Cinq mandats types inscrits dans mandatia : santé, recrutement, crédit, assurance vie et santé, service client. Ce que l'agent peut faire, ce qu'il ne peut jamais faire."),
     ("templates", "en", "en/templates.html", "en/templates.html", "templates", "plain",
-     "Mandate templates by trade | AMR",
-     "Five mandate templates written into the AMR code: healthcare, recruitment, credit, life and health insurance, customer support. What the agent may do and may never do."),
+     "Mandate templates by trade | mandatia",
+     "Five mandate templates written into the mandatia code: healthcare, recruitment, credit, life and health insurance, customer support. What the agent may do and may never do."),
     ("install", "fr", "installer.html", "fr/installer.html", "install", "plain",
-     "Installer AMR, pour agents et développeurs | AMR",
-     "Une commande pour installer AMR, les profils d'outils par rôle et la référence des outils MCP, chacun avec ses limites."),
+     "Installer mandatia, pour agents et développeurs | mandatia",
+     "Une commande pour installer mandatia, les profils d'outils par rôle et la référence des outils MCP, chacun avec ses limites."),
     ("install", "en", "en/install.html", "en/install.html", "install", "plain",
-     "Install AMR, for agents and developers | AMR",
-     "One command to install AMR, tool profiles by role and the reference of the MCP tools, each with its limits."),
+     "Install mandatia, for agents and developers | mandatia",
+     "One command to install mandatia, tool profiles by role and the reference of the MCP tools, each with its limits."),
     ("brief", "fr", "essentiel.html", "fr/essentiel.html", "", "plain",
-     "AMR, l'essentiel en une page",
-     "Une page à imprimer ou à transmettre : ce qu'est AMR, ce qu'il fait, ce qu'il ne fait pas, comment l'essayer."),
+     "mandatia, l'essentiel en une page",
+     "Une page à imprimer ou à transmettre : ce qu'est mandatia, ce qu'il fait, ce qu'il ne fait pas, comment l'essayer."),
     ("brief", "en", "en/brief.html", "en/brief.html", "", "plain",
-     "AMR in one page",
-     "One page to print or forward: what AMR is, what it does, what it does not do, how to try it."),
+     "mandatia in one page",
+     "One page to print or forward: what mandatia is, what it does, what it does not do, how to try it."),
     ("tender", "fr", "cahier-des-charges.html", "fr/cahier-des-charges.html", "", "plain",
-     "Pour un cahier des charges | AMR",
+     "Pour un cahier des charges | mandatia",
      "Quatre lignes à copier dans un cahier des charges pour un agent IA : autorisation écrite avant chaque action, vérifiée par celui qui la reçoit, retirable."),
     ("tender", "en", "en/procurement-requirement.html", "en/procurement-requirement.html", "", "plain",
-     "For a tender specification | AMR",
+     "For a tender specification | mandatia",
      "Four lines to copy into a tender specification for an AI agent: written authorization before each action, checked by the receiver, withdrawable."),
     ("why", "fr", "pourquoi-autorisation-prospective.html", "fr/pourquoi-autorisation-prospective.html", "", "article",
-     "Pourquoi l'autorisation prospective | AMR",
+     "Pourquoi l'autorisation prospective | mandatia",
      "Petit traité sur la différence entre prouver après et autoriser avant."),
     ("compliance", "fr", "pour-compliance-officers.html", "fr/pour-compliance-officers.html", "", "article",
-     "Pour les compliance officers | AMR",
-     "Ce qu'AMR change au quotidien quand vous devez encadrer le déploiement d'agents IA."),
+     "Pour les compliance officers | mandatia",
+     "Ce que mandatia change au quotidien quand vous devez encadrer le déploiement d'agents IA."),
     ("eulaw", "fr", "ia-agentique-droit-union.html", "fr/ia-agentique-droit-union.html", "", "article",
-     "L'IA agentique dans le droit de l'Union | AMR",
+     "L'IA agentique dans le droit de l'Union | mandatia",
      "Depuis l'été 2026, le règlement sur l'IA nomme l'IA agentique. Le texte, cité à la lettre, et ce qu'il ne dit pas."),
     ("eulaw", "en", "en/agentic-ai-eu-law.html", "en/agentic-ai-eu-law.html", "", "article",
-     "Agentic AI in EU law | AMR",
+     "Agentic AI in EU law | mandatia",
      "Since summer 2026, the AI Act names agentic AI. The text, quoted word for word, and what it does not say."),
     ("legal", "fr", "mentions-legales.html", "fr/mentions-legales.html", "", "article",
-     "Mentions légales | AMR", "Éditeur, hébergeur, licence et données personnelles du site mandatia.eu."),
+     "Mentions légales | mandatia", "Éditeur, hébergeur, licence et données personnelles du site mandatia.eu."),
     ("legal", "en", "en/legal-notice.html", "en/legal-notice.html", "", "article",
-     "Legal notice | AMR", "Publisher, host, licence and personal data of the mandatia.eu website."),
+     "Legal notice | mandatia", "Publisher, host, licence and personal data of the mandatia.eu website."),
     ("notfound", "fr", "404.html", "fr/404.html", "", "plain",
-     "Page introuvable | AMR", "Cette page n'existe pas ou n'existe plus. Retour à l'accueil de mandatia.eu."),
+     "Page introuvable | mandatia", "Cette page n'existe pas ou n'existe plus. Retour à l'accueil de mandatia.eu."),
 ]
 
 URL = {}
@@ -113,7 +113,7 @@ def url(pid, lang):
 
 T = {
     "fr": {
-        "skip": "Aller au contenu", "home": "Accueil AMR", "menu": "Menu",
+        "skip": "Aller au contenu", "home": "Accueil mandatia", "menu": "Menu",
         "nav": [("how", "/#fonctionnement", "Fonctionnement"), ("verify", url("verify", "fr"), "Vérifier"),
                 ("templates", url("templates", "fr"), "Gabarits"), ("install", url("install", "fr"), "Installer"),
                 ("faq", "/#questions", "Questions")],
@@ -137,7 +137,7 @@ T = {
         "updated": "Mis à jour le {site_date}",
     },
     "en": {
-        "skip": "Skip to content", "home": "AMR home", "menu": "Menu",
+        "skip": "Skip to content", "home": "mandatia home", "menu": "Menu",
         "nav": [("how", "/en/#how", "How it works"), ("verify", url("verify", "en"), "Verify"),
                 ("templates", url("templates", "en"), "Templates"), ("install", url("install", "en"), "Install"),
                 ("faq", "/en/#questions", "Questions")],
@@ -146,7 +146,7 @@ T = {
         "who": "Audric BUGNARD, physician in Aix-les-Bains, France",
         "cols": [
             ("Understand", [("/en/#how", "How it works"), ("/en/#questions", "Questions"),
-                            (url("brief", "en"), "AMR in one page"),
+                            (url("brief", "en"), "mandatia in one page"),
                             (url("eulaw", "en"), "Agentic AI in EU law"),
                             (url("why", "fr"), "Why authorize before (in French)"),
                             (url("compliance", "fr"), "For compliance officers (in French)"),
@@ -230,9 +230,9 @@ def block_lockdemo(lang):
              else "A medical front-desk assistant asks for five actions")
     sub = ("Sa clinique a écrit et signé ce qu'il peut faire : lire le dossier, proposer des rendez-vous, rédiger, commander jusqu'à 100 €. Jamais prescrire ni écrire à un patient."
            if fr else "Its clinic wrote and signed what it may do: read the record, propose appointments, draft, order up to €100. Never prescribe or write to a patient.")
-    foot = (f"Réponses réelles du registre AMR, produites le {FACTS['demo_date']} sur un mandat de démonstration. "
+    foot = (f"Réponses réelles du registre mandatia, produites le {FACTS['demo_date']} sur un mandat de démonstration. "
             "Ouvrez une ligne pour lire la réponse brute." if fr else
-            f"Real answers of the AMR registry, produced on {FACTS['demo_date_en']} on a demonstration mandate. "
+            f"Real answers of the mandatia registry, produced on {FACTS['demo_date_en']} on a demonstration mandate. "
             "Open a line to read the raw answer.")
     return (f'<aside class="gate" aria-labelledby="gate-t"><div class="gate-head">{LOGO}'
             f'<div><h2 id="gate-t">{title}</h2><p>{sub}</p></div></div>'
@@ -303,7 +303,7 @@ def jsonld(pid, lang):
         return ""
     app = {
         "@context": "https://schema.org", "@type": "SoftwareApplication",
-        "name": "AMR (Agent Mandate Registry)", "applicationCategory": "DeveloperApplication",
+        "name": "mandatia", "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows", "url": SITE + url("home", lang),
         "license": "https://www.apache.org/licenses/LICENSE-2.0", "softwareVersion": FACTS["pypi_version"],
         "codeRepository": REPO, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
@@ -384,7 +384,7 @@ def render(page):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 {robots}{canonical}{alternates}<meta property="og:type" content="website">
-<meta property="og:site_name" content="AMR">
+<meta property="og:site_name" content="mandatia">
 <meta property="og:locale" content="{'fr_FR' if lang == 'fr' else 'en_GB'}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -402,7 +402,7 @@ def render(page):
 <body>
 <a class="skip" href="#contenu">{t['skip']}</a>
 <header class="top"><div class="wrap top-in">
-<a class="brand" href="{URL[('home', lang)]}" aria-label="{t['home']}">{LOGO}<span>AMR</span></a>
+<a class="brand" href="{URL[('home', lang)]}" aria-label="{t['home']}">{LOGO}<span>mandatia</span></a>
 <nav class="nav" aria-label="{t['menu']}">{nav}<a class="lang" href="{other_url}" lang="{other_lang}" hreflang="{other_lang}">{t['other']}</a><a class="btn" href="{mailto}">{t['write']}</a></nav>
 <details class="menu"><summary>{t['menu']}</summary><div class="menu-list">{nav}<a href="{other_url}" lang="{other_lang}" hreflang="{other_lang}">{t['other']}</a><a href="{mailto}">{t['write']}</a></div></details>
 </div></header>
@@ -411,7 +411,7 @@ def render(page):
 </main>
 <footer class="foot"><div class="wrap">
 <div class="foot-in">
-<div><a class="brand" href="{URL[('home', lang)]}" aria-label="{t['home']}">{LOGO}<span>AMR</span></a>
+<div><a class="brand" href="{URL[('home', lang)]}" aria-label="{t['home']}">{LOGO}<span>mandatia</span></a>
 <p class="note">{t['tagline']}</p>
 <p class="note">{t['who']}<br><a href="{mailto}">{MAIL}</a></p></div>
 {cols}

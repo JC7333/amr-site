@@ -1,4 +1,4 @@
-Installe sur cette machine le registre de mandats AMR, paquet mandatia, version 0.1.3, en suivant la page https://www.mandatia.eu/installer.html.
+Installe sur cette machine le registre de mandats mandatia, paquet mandatia, version 0.1.3, en suivant la page https://www.mandatia.eu/installer.html.
 
 Tu es l'agent : le scribe d'un hôpital inventé, identifiant agent:scribe-du-soir. Travaille seulement dans ce dossier.
 
