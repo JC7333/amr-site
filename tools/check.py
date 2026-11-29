@@ -301,6 +301,9 @@ def check(files, fresh, demo_files, today=None):
     for name, content in files.items():
         if content and BRAND_OLD.search(content):
             errors.append(f"{name} : « AMR » visible, le nom public est « mandatia » (décision du 29/11/2026)")
+        if content and "claude mcp add amr" in content:
+            errors.append(f"{name} : le client doit déclarer le serveur sous « mandatia », pas « amr » "
+                          "(c'est le nom que l'utilisateur voit dans ses outils)")
     css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
     if re.search(r"@import|url\(\s*[\"']?(https?:)?//", css):
         errors.append("assets/site.css : ressource chargée hors du site")
@@ -382,6 +385,9 @@ def selftest():
          lambda: both(lambda h: h.replace("<title>mandatia", "<title>AMR", 1))),
         ("retour de « AMR » dans l'objet d'un courriel", "le nom public est « mandatia »",
          lambda: both(lambda h: h.replace("pilote%20mandatia", "pilote%20AMR"))),
+        ("commande d'installation sous le nom « amr »", "pas « amr »",
+         lambda: (dict(files, **{"installer.html": files["installer.html"].replace(
+             "claude mcp add mandatia", "claude mcp add amr")}), fresh, demo)),
         ("formule de machine", "voix d'Audric", lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "N'hésitez pas à m'écrire."))),
         ("second titre principal", "titre(s) principal", lambda: both(lambda h: h.replace("<h2>Quatre temps", "<h1>Quatre temps").replace("dans cet ordre</h2>", "dans cet ordre</h1>"))),
         ("instantané falsifié (plafond 100 000 €)", "signature", forged),
