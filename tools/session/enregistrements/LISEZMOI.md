@@ -4,8 +4,8 @@ Deux sessions complètes d'un agent Claude Code (2.1.332, modèle claude-sonnet-
 abonnement, sans personne devant l'écran), contre mandatia 0.1.3 publié sur PyPI,
 sur un PC Windows 11. Données inventées. Empreintes SHA-256 : `EMPREINTES.txt`.
 
-- `session-1-2026-11-29-1811.zip` : kit au commit 8e77995 pour la vérification, consignes
-  du commit ff12401. L'installation s'arrête : Claude Code refuse à l'agent d'écrire
+- `session-1-2026-11-29-1811.zip` : enregistrée avec le kit du commit b939a30 (consignes
+  identiques à celles du commit ff12401), vérifiée avec le vérificateur du commit 8e77995. L'installation s'arrête : Claude Code refuse à l'agent d'écrire
   `.mcp.json`. Le scribe lit l'interdit dans son mandat et ne demande ni le courrier ni
   l'export : le registre n'a rien à refuser sur ce cas.
 - `session-2-2026-11-29-1822.zip` : kit et consignes du commit 2e7946a (phrase de
