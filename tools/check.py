@@ -6,6 +6,7 @@
 Ce que ces contrôles tiennent : pages à jour par rapport à src/, aucune ressource
 chez un tiers, aucun style ni script en ligne, liens internes et ancres valides,
 un seul titre principal, voix d'Audric (pas de tiret long, pas de formule interdite),
+nom public « mandatia » (jamais « AMR » dans une page, décision du 29/11/2026),
 décisions du 13/11/2026 (ni « mandat légal », ni article 1984, ni « conforme », ni
 « opposable » dans les pages nouvelles), démonstration réellement signée.
 """
@@ -35,6 +36,9 @@ DECISIONS = ("mandat légal", "mandats légaux", "autorité légale", "art_1984"
              "agent's mandate", "mandate given to the agent", "mandate holder",
              # 26/11/2026 : formes relevées sur l'accueil et l'article (« son mandat » de l'agent)
              "mandat d'un agent", "en tirons son mandat", "into its mandate", "qui l'a mandaté")
+# Décision du 29/11/2026 : le nom public est « mandatia » ; « AMR » reste le nom interne (dépôt, code).
+# Pas de \b : « %20AMR » (objet d'un courriel) colle AMR à un chiffre et échappait au contrôle.
+BRAND_OLD = re.compile(r"(?<![A-Za-z])AMR(?![A-Za-z_])")
 # La définition de « mandat » doit rester sur l'accueil, dans les deux langues.
 DEFINITION = {"index.html": ("def_mandat", "au sens du code civil"),
               "en/index.html": ("def_mandat_en", "in the legal sense")}
@@ -294,6 +298,12 @@ def check(files, fresh, demo_files, today=None):
             plain = " ".join(low.replace("\u00a0", " ").replace("\u202f", " ").split())
             if build.FACTS[fact].lower() not in plain or marker not in plain:
                 errors.append(f"{name} : la définition de « mandat » décidée le 13/11/2026 est absente")
+    for name, content in files.items():
+        if content and BRAND_OLD.search(content):
+            errors.append(f"{name} : « AMR » visible, le nom public est « mandatia » (décision du 29/11/2026)")
+        if content and "claude mcp add amr" in content:
+            errors.append(f"{name} : le client doit déclarer le serveur sous « mandatia », pas « amr » "
+                          "(c'est le nom que l'utilisateur voit dans ses outils)")
     css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
     if re.search(r"@import|url\(\s*[\"']?(https?:)?//", css):
         errors.append("assets/site.css : ressource chargée hors du site")
@@ -358,10 +368,10 @@ def selftest():
         ("script en ligne", "script en ligne", lambda: both(lambda h: h.replace("</body>", "<script>alert(1)</script></body>"))),
         ("lien interne cassé", "lien interne cassé", lambda: both(lambda h: h.replace('href="/verifier"', 'href="/verifer"', 1))),
         ("ancre disparue", "ancre introuvable", lambda: both(lambda h: h.replace('id="questions"', 'id="question"'))),
-        ("tiret long dans un texte nouveau", "tiret long", lambda: both(lambda h: h.replace("AMR est ce mécanisme.", "AMR — ce mécanisme."))),
-        ("retour de « mandat légal »", "écartée par décision", lambda: both(lambda h: h.replace("AMR est ce mécanisme.", "AMR crée un mandat légal."))),
-        ("retour de « opposable »", "écartée par décision", lambda: both(lambda h: h.replace("AMR est ce mécanisme.", "Le mandat est opposable."))),
-        ("retour du « mandat de l'agent »", "écartée par décision", lambda: both(lambda h: h.replace("AMR est ce mécanisme.", "Le mandat de l'agent est vérifié."))),
+        ("tiret long dans un texte nouveau", "tiret long", lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "mandatia — ce mécanisme."))),
+        ("retour de « mandat légal »", "écartée par décision", lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "mandatia crée un mandat légal."))),
+        ("retour de « opposable »", "écartée par décision", lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "Le mandat est opposable."))),
+        ("retour du « mandat de l'agent »", "écartée par décision", lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "Le mandat de l'agent est vérifié."))),
         ("retour de « nous en tirons son mandat »", "écartée par décision",
          lambda: both(lambda h: h.replace("nous préparons le mandat que vous signez et qui fixe ce qu'il a le droit de faire", "nous en tirons son mandat"))),
         ("définition de « mandat » retirée de l'accueil", "définition de « mandat »",
@@ -369,7 +379,16 @@ def selftest():
         ("mandant annoncé qui n'est pas celui du registre", "ne correspond pas à l'empreinte",
          lambda: (files, fresh, dict(demo, demo=dict(demo["demo"], announced_principals={
              k: "org:une-autre-clinique" for k in demo["demo"]["announced_principals"]})))),
-        ("formule de machine", "voix d'Audric", lambda: both(lambda h: h.replace("AMR est ce mécanisme.", "N'hésitez pas à m'écrire."))),
+        ("retour de « AMR » dans une page", "le nom public est « mandatia »",
+         lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "AMR est ce mécanisme."))),
+        ("retour de « AMR » dans le titre d'une page", "le nom public est « mandatia »",
+         lambda: both(lambda h: h.replace("<title>mandatia", "<title>AMR", 1))),
+        ("retour de « AMR » dans l'objet d'un courriel", "le nom public est « mandatia »",
+         lambda: both(lambda h: h.replace("pilote%20mandatia", "pilote%20AMR"))),
+        ("commande d'installation sous le nom « amr »", "pas « amr »",
+         lambda: (dict(files, **{"installer.html": files["installer.html"].replace(
+             "claude mcp add mandatia", "claude mcp add amr")}), fresh, demo)),
+        ("formule de machine", "voix d'Audric", lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "N'hésitez pas à m'écrire."))),
         ("second titre principal", "titre(s) principal", lambda: both(lambda h: h.replace("<h2>Quatre temps", "<h1>Quatre temps").replace("dans cet ordre</h2>", "dans cet ordre</h1>"))),
         ("instantané falsifié (plafond 100 000 €)", "signature", forged),
         ("démonstration proche de l'expiration", "expire dans moins de 45 jours",

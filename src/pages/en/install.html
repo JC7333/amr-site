@@ -1,7 +1,7 @@
 <section class="page-head">
   <div class="wrap">
-    <h1>Install AMR</h1>
-    <p class="lede">Written so that an AI agent (Claude Code, Cursor, any MCP client) can install AMR and reach a first verified mandate alone. No account, no email, nobody to ask.</p>
+    <h1>Install mandatia</h1>
+    <p class="lede">Written so that an AI agent (Claude Code, Cursor, any MCP client) can install mandatia and reach a first verified mandate alone. No account, no email, nobody to ask.</p>
   </div>
 </section>
 
@@ -17,18 +17,18 @@ uvx --from git+https://github.com/JC7333/amr amr
 
 <span class="c"># or clone and run:</span>
 git clone https://github.com/JC7333/amr.git &amp;&amp; cd amr &amp;&amp; uv sync &amp;&amp; uv run amr</code></pre>
-      <p><code>uvx amr</code> installs a different, unrelated project: do not use it. AMR runs with version 1 and version 2 of the MCP Python SDK (<code>mcp&gt;=1.2,&lt;3</code>); no extra version pin is needed.</p>
-      <p>Everything runs on your machine. AMR makes no network call, except two options that stay off by default: <code>report_issue</code> once the operator sets <code>AMR_ISSUE_TOKEN</code>, and the <code>did:web</code> key check once the operator sets <code>AMR_DID_WEB_RESOLVE=1</code>.</p>
+      <p><code>uvx amr</code> installs a different, unrelated project: do not use it. mandatia runs with version 1 and version 2 of the MCP Python SDK (<code>mcp&gt;=1.2,&lt;3</code>); no extra version pin is needed.</p>
+      <p>Everything runs on your machine. mandatia makes no network call, except two options that stay off by default: <code>report_issue</code> once the operator sets <code>AMR_ISSUE_TOKEN</code>, and the <code>did:web</code> key check once the operator sets <code>AMR_DID_WEB_RESOLVE=1</code>.</p>
 
       <h2>2. Declare it in your MCP client</h2>
 <pre><code><span class="c"># Claude Code</span>
-claude mcp add amr -- uvx mandatia
+claude mcp add mandatia -- uvx mandatia
 
 <span class="c"># Other MCP clients (Cursor: .cursor/mcp.json): set the three paths</span>
 AMR_DB_PATH=/absolute/path/amr_mandates.db
 AMR_SIGNING_KEY_PATH=/absolute/path/amr_signing_key.pem
 AMR_PUBLIC_KEY_PATH=/absolute/path/amr_signing_key.pub</code></pre>
-      <p>By default AMR writes its database and its key in the client's current directory. Keep the <code>.pem</code> private key out of version control.</p>
+      <p>By default mandatia writes its database and its key in the client's current directory. Keep the <code>.pem</code> private key out of version control.</p>
 
       <h2>3. Give each side only its own tools</h2>
       <p>An agent that can create, sign or revoke its own mandate authorizes itself, and the mandate then proves nothing. Set <code>AMR_TOOL_PROFILE</code> in the environment of each client, all pointing at the same <code>AMR_DB_PATH</code>.</p>
@@ -45,8 +45,8 @@ AMR_PUBLIC_KEY_PATH=/absolute/path/amr_signing_key.pub</code></pre>
       </table>
     </div>
     <div class="prose">
-      <p>In the code on main since {{f:annotations_since_en}}, not yet in the published version {{f:pypi_version}}: every tool carries MCP annotations (<code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code>, <code>openWorldHint</code>). The client uses them to decide which calls need your approval: some only read (<code>verify_mandate</code>, <code>get_proof</code>), others append to the registry (<code>create_mandate</code>, <code>log_action</code>), <code>revoke_mandate</code> is final, <code>register_principal_key</code> and <code>report_issue</code> may reach the network if the operator turns it on. They are hints for the client, not a protection: AMR applies its own rules whatever the client does with them. <code>python -m amr.tools_list</code> shows them tool by tool.</p>
-      <p>In the code on main since {{f:refusal_errors_since_en}}, not yet in the published version {{f:pypi_version}}: a refusal (unknown, revoked or expired mandate, action outside the perimeter, invalid input) reaches the MCP client as a tool error (<code>isError</code>), no longer as an ordinary answer that a client could take for a success. Every refusal carries the same three keys, whatever the tool: <code>code</code> (a stable word, for example <code>action_out_of_scope</code>), <code>message</code> (one readable sentence, without the value entered) and <code>field</code> (the input field at fault when AMR knows it). The keys the tool already returned stay. The negative answers of the checking tools stay answers: <code>verify_mandate</code> saying no, <code>check_action_token</code> finding a token bad, expired or revoked. No mandate, log entry or hash changes. An agent framework that took these refusals for successes now sees them as errors.</p>
+      <p>In the code on main since {{f:annotations_since_en}}, not yet in the published version {{f:pypi_version}}: every tool carries MCP annotations (<code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code>, <code>openWorldHint</code>). The client uses them to decide which calls need your approval: some only read (<code>verify_mandate</code>, <code>get_proof</code>), others append to the registry (<code>create_mandate</code>, <code>log_action</code>), <code>revoke_mandate</code> is final, <code>register_principal_key</code> and <code>report_issue</code> may reach the network if the operator turns it on. They are hints for the client, not a protection: mandatia applies its own rules whatever the client does with them. <code>python -m amr.tools_list</code> shows them tool by tool.</p>
+      <p>In the code on main since {{f:refusal_errors_since_en}}, not yet in the published version {{f:pypi_version}}: a refusal (unknown, revoked or expired mandate, action outside the perimeter, invalid input) reaches the MCP client as a tool error (<code>isError</code>), no longer as an ordinary answer that a client could take for a success. Every refusal carries the same three keys, whatever the tool: <code>code</code> (a stable word, for example <code>action_out_of_scope</code>), <code>message</code> (one readable sentence, without the value entered) and <code>field</code> (the input field at fault when mandatia knows it). The keys the tool already returned stay. The negative answers of the checking tools stay answers: <code>verify_mandate</code> saying no, <code>check_action_token</code> finding a token bad, expired or revoked. No mandate, log entry or hash changes. An agent framework that took these refusals for successes now sees them as errors.</p>
     </div>
     <div class="prose">
       <h2>4. The first mandate, in this order</h2>

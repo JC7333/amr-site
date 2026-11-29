@@ -14,6 +14,7 @@ Site public de mandatia.eu. Lire `README.md` d'abord : il dit quel fichier modif
 8. **Règles du Cap AMR** : jamais « conforme » ni « opposable » ; aucun prix ; aucun nom ni citation d'un contact ; aucune promesse de délai ou de garantie ; dire ce qu'AMR ne fait pas.
 9. **Demande de fusion en brouillon** si elle touche un texte de droit, les mentions légales, `vercel.json`, `.github`, `LICENSE` ou ce fichier. La fusion est le clic d'Audric.
 10. Le site suit le code : quand un outil ou un gabarit change dans `JC7333/amr`, mettre à jour `src/data/tools.json` ou `src/data/gabarits.json`, et `facts.json` (version publiée, nombre de tests et leur date).
+11. **Nom public « mandatia »** (décision du 29/11/2026) : jamais « AMR » dans une page, un titre, une description, une image d'aperçu ni `llms.txt` ; « mandatia » s'écrit en minuscules, même en début de phrase. « AMR » reste le nom interne (dépôts `JC7333/amr` et `amr-site`, code, variables `AMR_`). `tools/check.py` refuse toute page qui l'affiche.
 
 ## Repères
 

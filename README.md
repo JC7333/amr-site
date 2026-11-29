@@ -1,8 +1,8 @@
 # amr-site
 
-Site public d'AMR (Agent Mandate Registry) : https://www.mandatia.eu
+Site public de mandatia : https://www.mandatia.eu (nom interne du projet : AMR, Agent Mandate Registry, d'où le nom des dépôts)
 
-- Code d'AMR (serveur MCP) : https://github.com/JC7333/amr
+- Code de mandatia (serveur MCP, paquet PyPI `mandatia`) : https://github.com/JC7333/amr
 - Licence : Apache-2.0 (fichier LICENSE), comme le code d'AMR. Polices : SIL Open Font License 1.1 (assets/fonts).
 
 ## Modifier le site

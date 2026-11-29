@@ -1,7 +1,7 @@
 <section class="page-head">
   <div class="wrap">
-    <h1>Installer AMR</h1>
-    <p class="lede">Écrit pour qu'un agent IA (Claude Code, Cursor, tout client MCP) installe AMR et obtienne seul un premier mandat vérifié. Sans compte, sans e-mail, sans personne à qui demander.</p>
+    <h1>Installer mandatia</h1>
+    <p class="lede">Écrit pour qu'un agent IA (Claude Code, Cursor, tout client MCP) installe mandatia et obtienne seul un premier mandat vérifié. Sans compte, sans e-mail, sans personne à qui demander.</p>
   </div>
 </section>
 
@@ -17,18 +17,18 @@ uvx --from git+https://github.com/JC7333/amr amr
 
 <span class="c"># ou cloner et lancer :</span>
 git clone https://github.com/JC7333/amr.git &amp;&amp; cd amr &amp;&amp; uv sync &amp;&amp; uv run amr</code></pre>
-      <p><code>uvx amr</code> installe un autre projet, sans rapport : ne l'utilisez pas. AMR fonctionne avec les versions 1 et 2 du SDK Python MCP (<code>mcp&gt;=1.2,&lt;3</code>) ; aucune épingle de version n'est nécessaire.</p>
-      <p>Tout tourne sur votre machine. AMR ne fait aucun appel réseau, sauf deux options désactivées par défaut : <code>report_issue</code> si l'opérateur définit <code>AMR_ISSUE_TOKEN</code>, et la vérification de clé <code>did:web</code> s'il définit <code>AMR_DID_WEB_RESOLVE=1</code>.</p>
+      <p><code>uvx amr</code> installe un autre projet, sans rapport : ne l'utilisez pas. mandatia fonctionne avec les versions 1 et 2 du SDK Python MCP (<code>mcp&gt;=1.2,&lt;3</code>) ; aucune épingle de version n'est nécessaire.</p>
+      <p>Tout tourne sur votre machine. mandatia ne fait aucun appel réseau, sauf deux options désactivées par défaut : <code>report_issue</code> si l'opérateur définit <code>AMR_ISSUE_TOKEN</code>, et la vérification de clé <code>did:web</code> s'il définit <code>AMR_DID_WEB_RESOLVE=1</code>.</p>
 
       <h2>2. Le déclarer dans votre client MCP</h2>
 <pre><code><span class="c"># Claude Code</span>
-claude mcp add amr -- uvx mandatia
+claude mcp add mandatia -- uvx mandatia
 
 <span class="c"># Autres clients MCP (Cursor : .cursor/mcp.json) : définir les trois chemins</span>
 AMR_DB_PATH=/absolute/path/amr_mandates.db
 AMR_SIGNING_KEY_PATH=/absolute/path/amr_signing_key.pem
 AMR_PUBLIC_KEY_PATH=/absolute/path/amr_signing_key.pub</code></pre>
-      <p>Par défaut, AMR écrit sa base et sa clé dans le dossier courant du client. Gardez la clé privée <code>.pem</code> hors du contrôle de version.</p>
+      <p>Par défaut, mandatia écrit sa base et sa clé dans le dossier courant du client. Gardez la clé privée <code>.pem</code> hors du contrôle de version.</p>
 
       <h2>3. Donner à chaque côté ses seuls outils</h2>
       <p>Un agent qui peut créer, signer ou révoquer son propre mandat s'autorise lui-même, et le mandat ne prouve alors rien. Définissez <code>AMR_TOOL_PROFILE</code> dans l'environnement de chaque client, tous pointant vers le même <code>AMR_DB_PATH</code>.</p>
@@ -45,8 +45,8 @@ AMR_PUBLIC_KEY_PATH=/absolute/path/amr_signing_key.pub</code></pre>
       </table>
     </div>
     <div class="prose">
-      <p>Dans le code de main depuis le {{f:annotations_since}}, pas encore dans la version {{f:pypi_version}} publiée : chaque outil porte les annotations MCP (<code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code>, <code>openWorldHint</code>). Le client s'en sert pour savoir quels appels demandent votre accord : les uns ne font que lire (<code>verify_mandate</code>, <code>get_proof</code>), d'autres ajoutent au registre (<code>create_mandate</code>, <code>log_action</code>), <code>revoke_mandate</code> est définitif, <code>register_principal_key</code> et <code>report_issue</code> peuvent joindre le réseau si l'opérateur l'active. Ce sont des indications pour le client, pas une protection : AMR applique ses propres règles, quoi que le client en fasse. <code>python -m amr.tools_list</code> les affiche outil par outil.</p>
-      <p>Dans le code de main depuis le {{f:refusal_errors_since}}, pas encore dans la version {{f:pypi_version}} publiée : un refus (mandat inconnu, révoqué ou expiré, action hors périmètre, entrée invalide) arrive au client MCP comme une erreur d'outil (<code>isError</code>), et non plus comme une réponse ordinaire qu'un client pouvait prendre pour un succès. Chaque refus porte les trois mêmes clés, quel que soit l'outil : <code>code</code> (un mot stable, par exemple <code>action_out_of_scope</code>), <code>message</code> (une phrase lisible, sans la valeur saisie) et <code>field</code> (le champ en cause quand AMR le connaît). Les clés que l'outil rendait déjà restent. Les réponses négatives des outils de contrôle restent des réponses : <code>verify_mandate</code> qui dit non, <code>check_action_token</code> qui juge un jeton mauvais, expiré ou révoqué. Aucun mandat, aucune entrée du journal, aucune empreinte ne change. Un cadre d'agent qui prenait ces refus pour des succès les voit désormais comme des erreurs.</p>
+      <p>Dans le code de main depuis le {{f:annotations_since}}, pas encore dans la version {{f:pypi_version}} publiée : chaque outil porte les annotations MCP (<code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code>, <code>openWorldHint</code>). Le client s'en sert pour savoir quels appels demandent votre accord : les uns ne font que lire (<code>verify_mandate</code>, <code>get_proof</code>), d'autres ajoutent au registre (<code>create_mandate</code>, <code>log_action</code>), <code>revoke_mandate</code> est définitif, <code>register_principal_key</code> et <code>report_issue</code> peuvent joindre le réseau si l'opérateur l'active. Ce sont des indications pour le client, pas une protection : mandatia applique ses propres règles, quoi que le client en fasse. <code>python -m amr.tools_list</code> les affiche outil par outil.</p>
+      <p>Dans le code de main depuis le {{f:refusal_errors_since}}, pas encore dans la version {{f:pypi_version}} publiée : un refus (mandat inconnu, révoqué ou expiré, action hors périmètre, entrée invalide) arrive au client MCP comme une erreur d'outil (<code>isError</code>), et non plus comme une réponse ordinaire qu'un client pouvait prendre pour un succès. Chaque refus porte les trois mêmes clés, quel que soit l'outil : <code>code</code> (un mot stable, par exemple <code>action_out_of_scope</code>), <code>message</code> (une phrase lisible, sans la valeur saisie) et <code>field</code> (le champ en cause quand mandatia le connaît). Les clés que l'outil rendait déjà restent. Les réponses négatives des outils de contrôle restent des réponses : <code>verify_mandate</code> qui dit non, <code>check_action_token</code> qui juge un jeton mauvais, expiré ou révoqué. Aucun mandat, aucune entrée du journal, aucune empreinte ne change. Un cadre d'agent qui prenait ces refus pour des succès les voit désormais comme des erreurs.</p>
     </div>
     <div class="prose">
       <h2>4. Le premier mandat, dans cet ordre</h2>

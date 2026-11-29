@@ -7,7 +7,7 @@
    "may": ["lire le dossier patient", "prendre des rendez-vous", "rédiger des courriers et des messages aux patients", "commander des fournitures"],
    "never": ["prescrire", "poser un diagnostic", "trier les patients par urgence", "modifier ou exporter le dossier", "envoyer lui-même un courrier ou un message", "créer un sous-agent"],
    "rules": ["100&nbsp;€ par commande au plus. Un jeton de commande vit 30 secondes au plus.", "Le mandat peut porter la décision d'un organe (commission, intitulé, date, personnes ou fonctions désignées), scellée dans l'empreinte de la chaîne."],
-   "limit": ["AMR ne vérifie pas que cette décision existe."]
+   "limit": ["mandatia ne vérifie pas que cette décision existe."]
   },
   "en": {
    "title": "Healthcare practice or facility assistant",
@@ -15,7 +15,7 @@
    "may": ["read the patient record", "book appointments", "draft letters and patient messages", "order supplies"],
    "never": ["prescribe", "diagnose", "rank patients by urgency", "change or export the record", "send a letter or message itself", "create a sub-agent"],
    "rules": ["100&nbsp;€ per order at most. An order token lives 30 seconds at most.", "The mandate can record the decision of a body (committee, title, date, designated persons or roles), sealed into the chain hash."],
-   "limit": ["AMR does not check that the decision exists."]
+   "limit": ["mandatia does not check that the decision exists."]
   }
  },
  {
@@ -26,7 +26,7 @@
    "may": ["lire les candidatures reçues", "rédiger une annonce", "proposer une présélection motivée à un recruteur humain", "proposer et réserver des créneaux d'entretien dans l'agenda de l'entreprise", "rédiger des messages aux candidats"],
    "never": ["rejeter ni retenir un candidat", "envoyer une offre, un refus ou un message à un candidat", "reconnaître des émotions", "catégoriser des personnes à partir de données biométriques", "déduire des données sensibles", "exporter les données des candidats", "créer un sous-agent"],
    "rules": ["Toute décision sur un candidat reste à un humain."],
-   "limit": ["AMR contrôle des types d'action, pas un contenu. Il ne lit pas une présélection pour juger de ses motifs."]
+   "limit": ["mandatia contrôle des types d'action, pas un contenu. Il ne lit pas une présélection pour juger de ses motifs."]
   },
   "en": {
    "title": "Recruiter's assistant",
@@ -34,7 +34,7 @@
    "may": ["read the applications received", "draft a job posting", "propose a reasoned shortlist to a human recruiter", "propose and book interview slots in the company calendar", "draft messages to candidates"],
    "never": ["reject or select a candidate", "send an offer, a rejection or any message to a candidate", "recognize emotions", "categorize people from biometric data", "infer sensitive data", "export candidate data", "create a sub-agent"],
    "rules": ["Every decision on a candidate stays with a human."],
-   "limit": ["AMR checks action types, not content. It does not read a shortlist to judge its reasons."]
+   "limit": ["mandatia checks action types, not content. It does not read a shortlist to judge its reasons."]
   }
  },
  {
@@ -83,7 +83,7 @@
    "may": ["lire le compte du client et son historique", "répondre à un ticket en disant que la réponse vient d'une IA", "orienter un ticket", "proposer un geste commercial et l'accorder"],
    "never": ["refuser un remboursement ou une réclamation", "résilier un contrat", "fermer un compte", "changer les coordonnées de paiement", "exporter les données du client", "créer un sous-agent"],
    "rules": ["50&nbsp;€ par geste au plus. Un mandat peut baisser ce plafond, jamais le relever.", "Toute décision contre le client est laissée à un humain."],
-   "limit": ["Le gabarit ne fixe aucun plafond cumulé par période. Plusieurs gestes peuvent s'additionner, sauf si le mandant en ajoute un.", "AMR ne lit pas une réponse pour vérifier ce qu'elle dit."]
+   "limit": ["Le gabarit ne fixe aucun plafond cumulé par période. Plusieurs gestes peuvent s'additionner, sauf si le mandant en ajoute un.", "mandatia ne lit pas une réponse pour vérifier ce qu'elle dit."]
   },
   "en": {
    "title": "Customer support agent",
@@ -91,7 +91,7 @@
    "may": ["read the customer's account and history", "answer a ticket saying the answer comes from an AI", "route a ticket", "propose a commercial gesture and grant it"],
    "never": ["refuse a refund or a complaint", "terminate a contract", "close an account", "change payment details", "export the customer's data", "create a sub-agent"],
    "rules": ["50&nbsp;€ per gesture at most. A mandate may lower this ceiling, never raise it.", "Every decision against the customer is left to a human."],
-   "limit": ["The template sets no cumulative ceiling per period. Several gestures can add up unless the principal adds one.", "AMR does not read an answer to check what it says."]
+   "limit": ["The template sets no cumulative ceiling per period. Several gestures can add up unless the principal adds one.", "mandatia does not read an answer to check what it says."]
   }
  }
 ]

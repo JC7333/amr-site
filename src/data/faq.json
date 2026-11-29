@@ -23,7 +23,7 @@
    "a": [
     "Non. Un agent IA n'est pas une personne, il ne peut donc pas recevoir un mandat au sens du Code civil. Des juristes me l'ont fait remarquer, et j'ai corrigé ce site.",
     "Ici, le mot désigne {{f:def_mandat}}. Elle engage celui qui la signe. L'agent n'est que son outil.",
-    "On ne donne pas mandat à un pousse-seringue. On lui programme une prescription signée, et le prescripteur en répond. AMR garde cette prescription et refuse ce qui n'y est pas."
+    "On ne donne pas mandat à un pousse-seringue. On lui programme une prescription signée, et le prescripteur en répond. mandatia garde cette prescription et refuse ce qui n'y est pas."
    ]
   },
   "en": {
@@ -31,7 +31,7 @@
    "a": [
     "No. An AI agent is not a person, so it cannot be given a mandate in the legal sense (in France, the Civil Code). Lawyers pointed it out to me, and I corrected this site.",
     "Here, the word means {{f:def_mandat_en}}. It binds the one who signs it. The agent is only their tool.",
-    "Nobody gives a mandate to a syringe pump. It is programmed with a signed prescription, and the prescriber answers for it. AMR keeps that prescription and refuses what is not in it."
+    "Nobody gives a mandate to a syringe pump. It is programmed with a signed prescription, and the prescriber answers for it. mandatia keeps that prescription and refuses what is not in it."
    ]
   }
  },
@@ -57,17 +57,17 @@
  {
   "id": "q-conformite",
   "fr": {
-   "q": "AMR rend-il mon organisation conforme à l'AI Act ou au RGPD ?",
+   "q": "mandatia rend-il mon organisation conforme à l'AI Act ou au RGPD ?",
    "a": [
     "Non. Aucun outil ne le fait à lui seul.",
-    "AMR garde la trace de qui a autorisé quel agent à faire quoi, avant l'action. C'est une pièce parmi d'autres pour montrer qui supervise quoi. L'analyse d'impact, les contrats, la formation et le choix du modèle restent de votre côté."
+    "mandatia garde la trace de qui a autorisé quel agent à faire quoi, avant l'action. C'est une pièce parmi d'autres pour montrer qui supervise quoi. L'analyse d'impact, les contrats, la formation et le choix du modèle restent de votre côté."
    ]
   },
   "en": {
-   "q": "Does AMR make my organization compliant with the AI Act or the GDPR?",
+   "q": "Does mandatia make my organization compliant with the AI Act or the GDPR?",
    "a": [
     "No. No tool does that on its own.",
-    "AMR keeps the record of who authorized which agent to do what, before the action. It is one piece among others to show who oversees what. The impact assessment, the contracts, the training and the choice of model stay on your side."
+    "mandatia keeps the record of who authorized which agent to do what, before the action. It is one piece among others to show who oversees what. The impact assessment, the contracts, the training and the choice of model stay on your side."
    ]
   }
  },
@@ -77,14 +77,14 @@
    "q": "Que vaut un mandat enregistré en cas de litige ?",
    "a": [
     "Je ne suis pas juriste, et rien sur ce site n'est un conseil juridique.",
-    "Ce que je peux dire : AMR ne crée aucune présomption. Un mandat daté, borné et vérifiable en quelques secondes est un élément qu'un juge peut apprécier, parmi d'autres."
+    "Ce que je peux dire : mandatia ne crée aucune présomption. Un mandat daté, borné et vérifiable en quelques secondes est un élément qu'un juge peut apprécier, parmi d'autres."
    ]
   },
   "en": {
    "q": "What is a recorded mandate worth in a dispute?",
    "a": [
     "I am not a lawyer, and nothing on this site is legal advice.",
-    "What I can say: AMR creates no presumption. A mandate that is dated, bounded and verifiable in seconds is one element a judge may weigh, among others."
+    "What I can say: mandatia creates no presumption. A mandate that is dated, bounded and verifiable in seconds is one element a judge may weigh, among others."
    ]
   }
  },
@@ -110,34 +110,34 @@
  {
   "id": "q-supervision",
   "fr": {
-   "q": "AMR surveille-t-il ce que fait l'agent ?",
+   "q": "mandatia surveille-t-il ce que fait l'agent ?",
    "a": [
-    "Non. AMR autorise avant, et permet de retirer. Observer l'agent pendant qu'il travaille reste le rôle de celui qui le déploie, avec ses propres outils.",
-    "AMR contrôle des types d'action, pas un contenu. Il ne lit ni un courrier ni une réponse."
+    "Non. mandatia autorise avant, et permet de retirer. Observer l'agent pendant qu'il travaille reste le rôle de celui qui le déploie, avec ses propres outils.",
+    "mandatia contrôle des types d'action, pas un contenu. Il ne lit ni un courrier ni une réponse."
    ]
   },
   "en": {
-   "q": "Does AMR watch what the agent does?",
+   "q": "Does mandatia watch what the agent does?",
    "a": [
-    "No. AMR authorizes before, and lets you revoke. Watching the agent while it works stays the role of whoever deploys it, with their own tools.",
-    "AMR checks action types, not content. It reads neither a letter nor an answer."
+    "No. mandatia authorizes before, and lets you revoke. Watching the agent while it works stays the role of whoever deploys it, with their own tools.",
+    "mandatia checks action types, not content. It reads neither a letter nor an answer."
    ]
   }
  },
  {
   "id": "q-donnees",
   "fr": {
-   "q": "Où sont les données ? AMR voit-il des dossiers de patients ?",
+   "q": "Où sont les données ? mandatia voit-il des dossiers de patients ?",
    "a": [
-    "AMR tourne chez vous, dans un fichier sur votre machine. Par défaut, il ne fait aucun appel réseau.",
-    "Un mandat décrit des types d'action (« lire le dossier », « commander »), pas des dossiers. AMR n'a besoin d'aucune donnée de patient. N'en mettez pas dans un mandat."
+    "mandatia tourne chez vous, dans un fichier sur votre machine. Par défaut, il ne fait aucun appel réseau.",
+    "Un mandat décrit des types d'action (« lire le dossier », « commander »), pas des dossiers. mandatia n'a besoin d'aucune donnée de patient. N'en mettez pas dans un mandat."
    ]
   },
   "en": {
-   "q": "Where is the data? Does AMR see patient records?",
+   "q": "Where is the data? Does mandatia see patient records?",
    "a": [
-    "AMR runs on your side, in a file on your machine. By default, it makes no network call.",
-    "A mandate describes action types (“read the record”, “order”), not records. AMR needs no patient data. Do not put any in a mandate."
+    "mandatia runs on your side, in a file on your machine. By default, it makes no network call.",
+    "A mandate describes action types (“read the record”, “order”), not records. mandatia needs no patient data. Do not put any in a mandate."
    ]
   }
  },
@@ -147,14 +147,14 @@
    "q": "Mon établissement n'a pas de comité IA. Est-ce un problème ?",
    "a": [
     "Non. Un mandat peut être donné par une personne : un chef de service, un directeur, un médecin pour son cabinet.",
-    "Quand une commission ou un comité a décidé, le mandat peut porter cette décision (intitulé, date, personnes désignées). AMR l'enregistre et la scelle. Il ne vérifie pas qu'elle existe."
+    "Quand une commission ou un comité a décidé, le mandat peut porter cette décision (intitulé, date, personnes désignées). mandatia l'enregistre et la scelle. Il ne vérifie pas qu'elle existe."
    ]
   },
   "en": {
    "q": "My facility has no AI committee. Is that a problem?",
    "a": [
     "No. A mandate can be given by one person: a head of department, a director, a physician for a practice.",
-    "When a committee has decided, the mandate can carry that decision (title, date, designated persons). AMR records and seals it. It does not check that it exists."
+    "When a committee has decided, the mandate can carry that decision (title, date, designated persons). mandatia records and seals it. It does not check that it exists."
    ]
   }
  },
@@ -208,14 +208,14 @@
  {
   "id": "q-qui",
   "fr": {
-   "q": "Qui est derrière AMR ?",
+   "q": "Qui est derrière mandatia ?",
    "a": [
     "Un médecin d'Aix-les-Bains, seul, le soir après les consultations, depuis {{f:started}}. Je ne suis ni juriste ni développeur de métier.",
     "Si quelque chose ici est faux ou survendu, <a href=\"mailto:audric@mandatia.eu\">écrivez-moi</a>. Je corrige."
    ]
   },
   "en": {
-   "q": "Who is behind AMR?",
+   "q": "Who is behind mandatia?",
    "a": [
     "One physician in Aix-les-Bains, France, alone, in the evening after consultations, since {{f:started_en}}. I am neither a lawyer nor a developer by trade.",
     "If something here is wrong or oversold, <a href=\"mailto:audric@mandatia.eu\">write to me</a>. I will fix it."
