@@ -61,11 +61,11 @@
    {
     "name": "issue_action_token",
     "fr": [
-     "<strong>Le verrou.</strong> AMR se place dans la couche d'émission de jetons. Pas de mandat valide → pas de jeton JWS signé Ed25519 → pas d'action possible. Verrou structurel avant l'acte, pas un audit après. Dans le code open source depuis le 23 avril 2026.",
+     "<strong>Le verrou.</strong> mandatia se place dans la couche d'émission de jetons. Pas de mandat valide → pas de jeton JWS signé Ed25519 → pas d'action possible. Verrou structurel avant l'acte, pas un audit après. Dans le code open source depuis le 23 avril 2026.",
      "Dans le code de main depuis le {{f:validation_since}}, pas encore dans la version {{f:pypi_version}} publiée : le mandat peut exiger qu'une personne valide certaines actions avant leur départ (<code>validation_actions</code>, par exemple l'envoi d'une note). Pour ces actions, pas de jeton sans <code>validated_by</code> (qui a validé) et <code>validated_content_sha256</code> (l'empreinte du texte validé), tous deux scellés dans le jeton. Limite connue : le registre note le valideur que l'agent déclare, il ne l'authentifie pas et ne voit jamais le contenu ; c'est le receveur qui compare ces deux valeurs avec la personne connectée chez lui et avec ce qu'il reçoit."
     ],
     "en": [
-     "<strong>The lock.</strong> AMR sits in the token issuance layer. No valid mandate → no Ed25519-signed JWS token → no action possible. Structural enforcement before the act, not audit after. In the open-source code since April 23, 2026.",
+     "<strong>The lock.</strong> mandatia sits in the token issuance layer. No valid mandate → no Ed25519-signed JWS token → no action possible. Structural enforcement before the act, not audit after. In the open-source code since April 23, 2026.",
      "In the code on main since {{f:validation_since_en}}, not yet in the published version {{f:pypi_version}}: the mandate can require a person to validate some actions before they go out (<code>validation_actions</code>, for example sending a note). For those actions, no token without <code>validated_by</code> (who validated) and <code>validated_content_sha256</code> (the hash of the validated text), both sealed into the token. Known limit: the registry records the validator the agent declares, it does not authenticate that person and never sees the content; the receiver compares both values with who is signed in on its side and with what it receives."
     ]
    },
@@ -125,11 +125,11 @@
     "name": "log_action",
     "fr": [
      "Enregistrez chaque action prise sous un mandat. Chaque événement est hashé, horodaté et chaîné au mandat parent. Piste d'audit dont toute modification se voit, par construction.",
-     "Dans le code de main depuis le {{f:log_token_since}}, pas encore dans la version {{f:pypi_version}} publiée&nbsp;: avec <code>action_token</code>, le jeton rendu par <code>issue_action_token</code>, l'action n'est inscrite que si ce jeton vient de ce registre, est encore valable, a été émis sous ce mandat à cet agent et n'a couvert aucune autre action (un jeton, une action inscrite). Son identifiant est scellé dans l'entrée. Sans jeton, l'inscription reste une déclaration de l'opérateur de l'agent, pas un contrôle&nbsp;; <code>AMR_REQUIRE_ACTION_TOKEN_FOR_LOG=true</code> refuse toute action inscrite sans jeton. AMR ne voit pas l'action elle-même&nbsp;: c'est le destinataire, en vérifiant le jeton, qui la relie à ce qui a été fait."
+     "Dans le code de main depuis le {{f:log_token_since}}, pas encore dans la version {{f:pypi_version}} publiée&nbsp;: avec <code>action_token</code>, le jeton rendu par <code>issue_action_token</code>, l'action n'est inscrite que si ce jeton vient de ce registre, est encore valable, a été émis sous ce mandat à cet agent et n'a couvert aucune autre action (un jeton, une action inscrite). Son identifiant est scellé dans l'entrée. Sans jeton, l'inscription reste une déclaration de l'opérateur de l'agent, pas un contrôle&nbsp;; <code>AMR_REQUIRE_ACTION_TOKEN_FOR_LOG=true</code> refuse toute action inscrite sans jeton. mandatia ne voit pas l'action elle-même&nbsp;: c'est le destinataire, en vérifiant le jeton, qui la relie à ce qui a été fait."
     ],
     "en": [
      "Log every action taken under a mandate. Each event is hashed, timestamped, and chained to the parent mandate. Tamper-evident audit trail by construction.",
-     "In the code on main since {{f:log_token_since_en}}, not yet in the published version {{f:pypi_version}}: with <code>action_token</code>, the token <code>issue_action_token</code> returned, the action is logged only if that token comes from this registry, is still valid, was issued under this mandate to this agent and has not covered another action (one token, one logged action). Its identifier is sealed into the entry. Without a token, logging is a statement by the agent's operator, not a check; <code>AMR_REQUIRE_ACTION_TOKEN_FOR_LOG=true</code> refuses every action logged without one. AMR does not see the action itself: the receiver, by checking the token, is what ties it to what was done."
+     "In the code on main since {{f:log_token_since_en}}, not yet in the published version {{f:pypi_version}}: with <code>action_token</code>, the token <code>issue_action_token</code> returned, the action is logged only if that token comes from this registry, is still valid, was issued under this mandate to this agent and has not covered another action (one token, one logged action). Its identifier is sealed into the entry. Without a token, logging is a statement by the agent's operator, not a check; <code>AMR_REQUIRE_ACTION_TOKEN_FOR_LOG=true</code> refuses every action logged without one. mandatia does not see the action itself: the receiver, by checking the token, is what ties it to what was done."
     ]
    },
    {
@@ -164,21 +164,21 @@
    {
     "name": "prepare_registry_timestamp",
     "fr": [
-     "Dans le code de main depuis le {{f:timestamp_since}}, pas encore dans la version {{f:pypi_version}} publiée : un service d'horodatage choisi par l'exploitant (RFC 3161) date l'état du registre. Cet outil calcule une ancre, une empreinte SHA-256 de chaque table du registre, et prépare la demande. AMR n'appelle aucun service : l'exploitant envoie la demande lui-même, et seule l'empreinte sort du registre. Profil <code>principal</code>, jamais l'agent."
+     "Dans le code de main depuis le {{f:timestamp_since}}, pas encore dans la version {{f:pypi_version}} publiée : un service d'horodatage choisi par l'exploitant (RFC 3161) date l'état du registre. Cet outil calcule une ancre, une empreinte SHA-256 de chaque table du registre, et prépare la demande. mandatia n'appelle aucun service : l'exploitant envoie la demande lui-même, et seule l'empreinte sort du registre. Profil <code>principal</code>, jamais l'agent."
     ],
     "en": [
-     "In the code on main since {{f:timestamp_since_en}}, not yet in the published version {{f:pypi_version}}: a time-stamping service chosen by the operator (RFC 3161) dates the state of the registry. This tool computes an anchor, a SHA-256 digest of each table of the registry, and prepares the request. AMR calls no service: the operator sends the request, and only the digest leaves the registry. Profile <code>principal</code>, never the agent."
+     "In the code on main since {{f:timestamp_since_en}}, not yet in the published version {{f:pypi_version}}: a time-stamping service chosen by the operator (RFC 3161) dates the state of the registry. This tool computes an anchor, a SHA-256 digest of each table of the registry, and prepares the request. mandatia calls no service: the operator sends the request, and only the digest leaves the registry. Profile <code>principal</code>, never the agent."
     ]
    },
    {
     "name": "record_registry_timestamp",
     "fr": [
      "Enregistre la réponse du service, seulement si elle date bien cette ancre, si sa signature remonte à une racine que l'exploitant a choisie (<code>AMR_TIMESTAMP_TRUST_ROOTS_PATH</code>) et si le registre contient encore exactement les lignes ancrées. Avec une copie de la base, chacun peut ensuite vérifier que le registre contenait ces lignes, inchangées, à cette date. <code>get_proof</code> montre les horodatages qui couvrent un mandat.",
-     "Limite connue : un horodatage montre l'état du registre à une date. Il ne montre pas que ce que disent les lignes est vrai, ni qui les a écrites. AMR ne vérifie pas la révocation du certificat du service et ne dit pas si un service est qualifié : cela dépend des racines de confiance choisies. Les lignes écrites après le dernier horodatage ne sont couvertes qu'au suivant."
+     "Limite connue : un horodatage montre l'état du registre à une date. Il ne montre pas que ce que disent les lignes est vrai, ni qui les a écrites. mandatia ne vérifie pas la révocation du certificat du service et ne dit pas si un service est qualifié : cela dépend des racines de confiance choisies. Les lignes écrites après le dernier horodatage ne sont couvertes qu'au suivant."
     ],
     "en": [
      "Records the service's response, only if it dates this anchor, if its signature chains to a root the operator chose (<code>AMR_TIMESTAMP_TRUST_ROOTS_PATH</code>) and if the registry still holds exactly the anchored rows. With a copy of the database, anyone can then check that the registry held these rows, unchanged, at that date. <code>get_proof</code> shows the timestamps that cover a mandate.",
-     "Known limit: a timestamp shows the state of the registry at a date. It does not show that what the rows say is true, or who wrote them. AMR does not check the revocation of the service's certificate and does not say whether a service is qualified: that depends on the trust roots chosen. Rows written after the last timestamp are covered only by the next one."
+     "Known limit: a timestamp shows the state of the registry at a date. It does not show that what the rows say is true, or who wrote them. mandatia does not check the revocation of the service's certificate and does not say whether a service is qualified: that depends on the trust roots chosen. Rows written after the last timestamp are covered only by the next one."
     ]
    }
   ]
@@ -265,10 +265,10 @@
    {
     "name": "report_issue",
     "fr": [
-     "Signaler un problème d'AMR lui-même. Sans jeton de l'opérateur, aucun appel réseau : un lien prérempli à ouvrir."
+     "Signaler un problème de mandatia lui-même. Sans jeton de l'opérateur, aucun appel réseau : un lien prérempli à ouvrir."
     ],
     "en": [
-     "Report a problem with AMR itself. Without an operator token, no network call: a pre-filled link to open."
+     "Report a problem with mandatia itself. Without an operator token, no network call: a pre-filled link to open."
     ]
    }
   ]

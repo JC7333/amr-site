@@ -1,7 +1,7 @@
 <header class="article-header">
     <div class="article-eyebrow">Pour compliance officers · 5 minutes de lecture</div>
     <h1 class="article-title">Pour les compliance officers</h1>
-    <p class="article-subtitle">Ce qu'AMR change au quotidien quand vous devez encadrer le déploiement d'agents IA.</p>
+    <p class="article-subtitle">Ce que mandatia change au quotidien quand vous devez encadrer le déploiement d'agents IA.</p>
   </header>
 
   <div class="article-body">
@@ -32,15 +32,15 @@
       <p><strong>La conséquence concrète</strong> : aujourd'hui, en cas d'incident sur un agent, vous reconstruisez le cadre d'autorisation après coup. Ce qui veut dire que la preuve que vous présenterez sera produite après l'événement, par la même partie qui est mise en cause. Un juge ou un régulateur va légitimement contester cette preuve.</p>
     </div>
 
-    <h2>Ce qu'AMR ajoute concrètement</h2>
+    <h2>Ce que mandatia ajoute concrètement</h2>
 
-    <p>AMR est un registre de mandats vérifiables pour agents IA. Il fonctionne en trois couches que vous pouvez activer indépendamment selon votre maturité.</p>
+    <p>mandatia est un registre de mandats vérifiables pour agents IA. Il fonctionne en trois couches que vous pouvez activer indépendamment selon votre maturité.</p>
 
     <p><strong>La couche registre (gratuite, open source)</strong> stocke les mandats en chaîne SHA-256. Chaque mandat décrit un mandant nommé, un agent identifié, un périmètre d'action explicite, des plafonds chiffrés, une durée de validité, une base légale citée, et des seuils de supervision humaine. Vous pouvez interroger le registre en lecture seule, exporter une preuve cryptographique de la chaîne, et donner à un tiers — auditeur interne, régulateur — un accès vérifiable indépendant de votre infrastructure d'exécution.</p>
 
     <p><strong>La couche d'émission de jetons (gratuite, open source)</strong> transforme le registre en verrou. L'agent qui veut agir doit demander un jeton signé. Le système émet ce jeton uniquement si un mandat actif autorise l'action précise dans son périmètre. Pas de mandat valide, pas de jeton. Pas de jeton, pas d'action. Cette couche existe dans le code depuis le 23 avril 2026.</p>
 
-    <p><strong>Les gabarits par secteur</strong> sont des bases de mandat écrites dans le code d'AMR : ce que l'agent peut faire, ce qu'il ne peut jamais faire, ses plafonds, et les textes que le mandant doit vérifier. Aujourd'hui cinq gabarits existent : assistant de cabinet ou d'établissement de santé (agent-sante-rgpd), assistant de recruteur (agent-rh-recrutement), assistant d'analyste crédit (agent-credit), assistant de souscripteur en assurance vie et santé (agent-assurance-sante-vie) et agent de service client (agent-support-client). Chacun est un socle provisoire, sans relecture par des praticiens enregistrée ; les autres secteurs arrivent un par un, chacun d'abord dans le code.</p>
+    <p><strong>Les gabarits par secteur</strong> sont des bases de mandat écrites dans le code de mandatia : ce que l'agent peut faire, ce qu'il ne peut jamais faire, ses plafonds, et les textes que le mandant doit vérifier. Aujourd'hui cinq gabarits existent : assistant de cabinet ou d'établissement de santé (agent-sante-rgpd), assistant de recruteur (agent-rh-recrutement), assistant d'analyste crédit (agent-credit), assistant de souscripteur en assurance vie et santé (agent-assurance-sante-vie) et agent de service client (agent-support-client). Chacun est un socle provisoire, sans relecture par des praticiens enregistrée ; les autres secteurs arrivent un par un, chacun d'abord dans le code.</p>
 
     <h2>Ce que ça change dans votre quotidien</h2>
 
@@ -56,11 +56,11 @@
 
     <h2>Ce qui reste de votre côté</h2>
 
-    <p>AMR ne remplace ni votre service juridique, ni votre DPO, ni la décision d'usage. Le mandat décrit un cadre, mais c'est vous qui l'écrivez. Les gabarits par secteur donnent un point de départ structuré, et leurs références juridiques restent marquées « à vérifier » tant que personne ne les a vérifiées : base légale précise, durées de conservation, règles propres à votre secteur et à votre organisation, classement d'un cas limite au regard de l'annexe III.</p>
+    <p>mandatia ne remplace ni votre service juridique, ni votre DPO, ni la décision d'usage. Le mandat décrit un cadre, mais c'est vous qui l'écrivez. Les gabarits par secteur donnent un point de départ structuré, et leurs références juridiques restent marquées « à vérifier » tant que personne ne les a vérifiées : base légale précise, durées de conservation, règles propres à votre secteur et à votre organisation, classement d'un cas limite au regard de l'annexe III.</p>
 
     <p>L'analyse d'impact RGPD reste à votre charge. La consultation du CSE, quand elle s'impose, reste à votre charge. La formation des opérateurs humains qui supervisent reste à votre charge. La sélection du fournisseur LLM, l'évaluation de conformité du modèle utilisé, la signature des contrats de sous-traitance restent à votre charge.</p>
 
-    <p>AMR pose la structure. Il vous donne un cadre vérifiable. Il vous évite d'avoir à reconstruire un cadre après l'incident. Il ne fait pas votre travail à votre place.</p>
+    <p>mandatia pose la structure. Il vous donne un cadre vérifiable. Il vous évite d'avoir à reconstruire un cadre après l'incident. Il ne fait pas votre travail à votre place.</p>
 
     <div class="sep"></div>
 

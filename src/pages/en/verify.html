@@ -48,13 +48,13 @@
       </ul>
 
       <h2>Do it again without this site</h2>
-      <p>The same files, checked by the AMR code on your machine.</p>
+      <p>The same files, checked by the mandatia code on your machine.</p>
 <pre><code>curl -O https://www.mandatia.eu/assets/demo/registry-snapshot.jws
 curl -O https://www.mandatia.eu/assets/demo/registry-key.pem
 pip install mandatia
 python -m amr.public_registry serve --export registry-snapshot.jws --public-key registry-key.pem</code></pre>
       <p>Then open <code>http://127.0.0.1:8080/</code>.</p>
-      <p class="note">The format is described in the <a href="https://github.com/JC7333/amr/blob/main/docs/public-registry-spec.md">public registry specification</a>. The data was produced by the AMR code on {{f:demo_date_en}}, with <a href="https://github.com/JC7333/amr-site/blob/main/tools/make_demo_registry.py">this script</a>.</p>
+      <p class="note">The format is described in the <a href="https://github.com/JC7333/amr/blob/main/docs/public-registry-spec.md">public registry specification</a>. The data was produced by the mandatia code on {{f:demo_date_en}}, with <a href="https://github.com/JC7333/amr-site/blob/main/tools/make_demo_registry.py">this script</a>.</p>
     </div>
   </div>
 </section>

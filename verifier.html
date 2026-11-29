@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vérifier un mandat | AMR</title>
+<title>Vérifier un mandat | mandatia</title>
 <meta name="description" content="Vérifiez dans votre navigateur un mandat du registre de démonstration : qui l&#x27;a signé, son périmètre, son statut. Sans compte, sans rien envoyer.">
 <link rel="canonical" href="https://www.mandatia.eu/verifier">
 <link rel="alternate" hreflang="fr" href="https://www.mandatia.eu/verifier">
 <link rel="alternate" hreflang="en" href="https://www.mandatia.eu/en/verify">
 <link rel="alternate" hreflang="x-default" href="https://www.mandatia.eu/verifier">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="AMR">
+<meta property="og:site_name" content="mandatia">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Vérifier un mandat | AMR">
+<meta property="og:title" content="Vérifier un mandat | mandatia">
 <meta property="og:description" content="Vérifiez dans votre navigateur un mandat du registre de démonstration : qui l&#x27;a signé, son périmètre, son statut. Sans compte, sans rien envoyer.">
 <meta property="og:url" content="https://www.mandatia.eu/verifier">
 <meta property="og:image" content="https://www.mandatia.eu/assets/og-fr.jpg">
@@ -30,7 +30,7 @@
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap top-in">
-<a class="brand" href="/" aria-label="Accueil AMR"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0b3436"/><circle cx="20" cy="20" r="14.2" fill="none" stroke="#e3b04b" stroke-width="1.1"/><path d="M12.8 20.6l5 4.6 9.4-10.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AMR</span></a>
+<a class="brand" href="/" aria-label="Accueil mandatia"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0b3436"/><circle cx="20" cy="20" r="14.2" fill="none" stroke="#e3b04b" stroke-width="1.1"/><path d="M12.8 20.6l5 4.6 9.4-10.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>mandatia</span></a>
 <nav class="nav" aria-label="Menu"><a href="/#fonctionnement">Fonctionnement</a><a href="/verifier" aria-current="page">Vérifier</a><a href="/gabarits">Gabarits</a><a href="/installer">Installer</a><a href="/#questions">Questions</a><a class="lang" href="/en/verify" lang="en" hreflang="en">English</a><a class="btn" href="mailto:audric@mandatia.eu">M'écrire</a></nav>
 <details class="menu"><summary>Menu</summary><div class="menu-list"><a href="/#fonctionnement">Fonctionnement</a><a href="/verifier" aria-current="page">Vérifier</a><a href="/gabarits">Gabarits</a><a href="/installer">Installer</a><a href="/#questions">Questions</a><a href="/en/verify" lang="en" hreflang="en">English</a><a href="mailto:audric@mandatia.eu">M'écrire</a></div></details>
 </div></header>
@@ -85,13 +85,13 @@
       </ul>
 
       <h2>Le refaire sans ce site</h2>
-      <p>Les mêmes fichiers, vérifiés par le code d'AMR sur votre machine.</p>
+      <p>Les mêmes fichiers, vérifiés par le code de mandatia sur votre machine.</p>
 <pre><code>curl -O https://www.mandatia.eu/assets/demo/registry-snapshot.jws
 curl -O https://www.mandatia.eu/assets/demo/registry-key.pem
 pip install mandatia
 python -m amr.public_registry serve --export registry-snapshot.jws --public-key registry-key.pem</code></pre>
       <p>Ouvrez ensuite <code>http://127.0.0.1:8080/</code>.</p>
-      <p class="note">Le format est décrit dans la <a href="https://github.com/JC7333/amr/blob/main/docs/public-registry-spec.md">spécification du registre public</a>. Les données ont été produites par le code d'AMR le 13/11/2026, avec <a href="https://github.com/JC7333/amr-site/blob/main/tools/make_demo_registry.py">ce script</a>.</p>
+      <p class="note">Le format est décrit dans la <a href="https://github.com/JC7333/amr/blob/main/docs/public-registry-spec.md">spécification du registre public</a>. Les données ont été produites par le code de mandatia le 13/11/2026, avec <a href="https://github.com/JC7333/amr-site/blob/main/tools/make_demo_registry.py">ce script</a>.</p>
     </div>
   </div>
 </section>
@@ -104,7 +104,7 @@ python -m amr.public_registry serve --export registry-snapshot.jws --public-key 
 </main>
 <footer class="foot"><div class="wrap">
 <div class="foot-in">
-<div><a class="brand" href="/" aria-label="Accueil AMR"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0b3436"/><circle cx="20" cy="20" r="14.2" fill="none" stroke="#e3b04b" stroke-width="1.1"/><path d="M12.8 20.6l5 4.6 9.4-10.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AMR</span></a>
+<div><a class="brand" href="/" aria-label="Accueil mandatia"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0b3436"/><circle cx="20" cy="20" r="14.2" fill="none" stroke="#e3b04b" stroke-width="1.1"/><path d="M12.8 20.6l5 4.6 9.4-10.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>mandatia</span></a>
 <p class="note">Le registre où un agent IA ne peut rien faire tant qu'un mandat ne l'a pas autorisé.</p>
 <p class="note">Audric BUGNARD, médecin à Aix-les-Bains<br><a href="mailto:audric@mandatia.eu">audric@mandatia.eu</a></p></div>
 <div><h2>Comprendre</h2><ul><li><a href="/#fonctionnement">Fonctionnement</a></li><li><a href="/#questions">Questions</a></li><li><a href="/essentiel">L'essentiel en une page</a></li><li><a href="/pourquoi-autorisation-prospective">Pourquoi autoriser avant</a></li><li><a href="/pour-compliance-officers">Pour les responsables conformité</a></li><li><a href="/cahier-des-charges">Pour un cahier des charges</a></li><li><a href="/ia-agentique-droit-union">L'IA agentique dans le droit de l'Union</a></li></ul></div><div><h2>Utiliser</h2><ul><li><a href="/verifier">Vérifier un mandat</a></li><li><a href="/gabarits">Gabarits</a></li><li><a href="/installer">Installer</a></li><li><a href="/installer#outils">Les 25 outils</a></li><li><a href="https://github.com/JC7333/amr">Code sur GitHub</a></li><li><a href="https://pypi.org/project/mandatia/">Paquet sur PyPI</a></li></ul></div><div><h2>Le site</h2><ul><li><a href="/mentions-legales">Mentions légales</a></li><li><a href="/llms.txt">llms.txt, pour les agents</a></li><li><a href="https://github.com/JC7333/amr-site">Source de ce site</a></li></ul></div>
