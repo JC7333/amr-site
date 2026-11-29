@@ -37,7 +37,8 @@ DECISIONS = ("mandat légal", "mandats légaux", "autorité légale", "art_1984"
              # 26/11/2026 : formes relevées sur l'accueil et l'article (« son mandat » de l'agent)
              "mandat d'un agent", "en tirons son mandat", "into its mandate", "qui l'a mandaté")
 # Décision du 29/11/2026 : le nom public est « mandatia » ; « AMR » reste le nom interne (dépôt, code).
-BRAND_OLD = re.compile(r"\bAMR\b")
+# Pas de \b : « %20AMR » (objet d'un courriel) colle AMR à un chiffre et échappait au contrôle.
+BRAND_OLD = re.compile(r"(?<![A-Za-z])AMR(?![A-Za-z_])")
 # La définition de « mandat » doit rester sur l'accueil, dans les deux langues.
 DEFINITION = {"index.html": ("def_mandat", "au sens du code civil"),
               "en/index.html": ("def_mandat_en", "in the legal sense")}
@@ -379,6 +380,8 @@ def selftest():
          lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "AMR est ce mécanisme."))),
         ("retour de « AMR » dans le titre d'une page", "le nom public est « mandatia »",
          lambda: both(lambda h: h.replace("<title>mandatia", "<title>AMR", 1))),
+        ("retour de « AMR » dans l'objet d'un courriel", "le nom public est « mandatia »",
+         lambda: both(lambda h: h.replace("pilote%20mandatia", "pilote%20AMR"))),
         ("formule de machine", "voix d'Audric", lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "N'hésitez pas à m'écrire."))),
         ("second titre principal", "titre(s) principal", lambda: both(lambda h: h.replace("<h2>Quatre temps", "<h1>Quatre temps").replace("dans cet ordre</h2>", "dans cet ordre</h1>"))),
         ("instantané falsifié (plafond 100 000 €)", "signature", forged),
