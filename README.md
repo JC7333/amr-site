@@ -27,6 +27,8 @@ Aucune dépendance : Python 3.9 ou plus récent suffit, sous Windows aussi.
 | l'apparence | `assets/site.css` |
 | la définition de « mandat » (une seule phrase, reprise partout) | `src/data/facts.json`, clés `def_mandat` et `def_mandat_en` |
 | la démonstration (vraies réponses du registre, mandats signés par leur mandant, instantané signé) | `tools/make_demo_registry.py`, qui réécrit `assets/demo/` |
+| la session rejouée de la page Démo (zip enregistré, empreinte publiée, rejeu) | `tools/make_session_replay.py`, qui réécrit `assets/demo/session/` depuis `tools/session/enregistrements/` |
+| les deux vidéos et leurs sous-titres | `tools/film/scenes.json`, puis `python tools/make_videos.py` (Playwright et ffmpeg, pour ce script seulement) |
 | les images d'aperçu des liens | `tools/og/`, à capturer en 1200 x 630 vers `assets/og-fr.jpg` et `assets/og-en.jpg` |
 
 ## Ce que le site tient, et que les contrôles vérifient
@@ -34,4 +36,5 @@ Aucune dépendance : Python 3.9 ou plus récent suffit, sous Windows aussi.
 - Aucune ressource chez un tiers, aucun cookie, aucun style ni script en ligne (politique de sécurité dans `vercel.json`).
 - Tout le contenu est lisible sans JavaScript. Seule la page « Vérifier » en a besoin, et elle le dit.
 - Français à la racine, anglais sous `/en/`, une adresse par langue.
+- La page Démo rejoue une vraie session d'agent : `tools/check.py` vérifie que le zip servi a l'empreinte inscrite le jour de l'enregistrement, que ses signatures tiennent et que le rejeu en découle.
 - La démonstration n'est pas simulée : `assets/demo/` est produit par le code d'AMR. Le mandat de démonstration dure un an ; le contrôle prévient 45 jours avant son expiration.

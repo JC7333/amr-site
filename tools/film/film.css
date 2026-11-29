@@ -1,0 +1,37 @@
+/* Une scène = une image de 1280 x 720 ; texte grand pour rester lisible sur un téléphone. */
+body.film { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--brume); }
+.film main { box-sizing: border-box; width: 1280px; height: 720px; padding: 56px 72px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.film .brandline { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 30px; color: var(--encre); }
+.film .brandline svg { width: 48px; height: 48px; }
+.film h1 { font-size: 54px; line-height: 1.12; margin: 0; letter-spacing: -0.02em; color: var(--encre); }
+.film .big { font-size: 64px; line-height: 1.15; font-weight: 600; color: var(--encre); letter-spacing: -0.02em; }
+.film .sub { font-size: 30px; line-height: 1.35; color: var(--texte); margin: 0; }
+.film .small { font-size: 24px; color: var(--doux); margin: 0; }
+.film .cards { display: grid; gap: 18px; }
+.film .card { display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start; background: var(--blanc); border: 2px solid var(--trait); border-radius: 22px; padding: 20px 26px; }
+.film .card.no { border-left: 10px solid var(--refus); background: var(--refus-fond); }
+.film .card.ok { border-left: 10px solid var(--roseau); }
+.film .card .mark { width: 54px; height: 54px; }
+.film .card .head { font-size: 22px; color: var(--doux); margin: 0; }
+.film .card .head b { color: var(--encre); margin-left: 10px; }
+.film .card .what { font-size: 36px; line-height: 1.25; color: var(--encre); margin: 6px 0 0; font-weight: 500; }
+.film .card pre { margin: 12px 0 0; font-family: var(--mono); font-size: 24px; line-height: 1.35; white-space: pre-wrap; word-break: break-word; background: rgba(255,255,255,0.7); border-radius: 12px; padding: 10px 14px; color: var(--encre); }
+.film .card blockquote { margin: 12px 0 0; padding: 8px 16px; border-left: 5px solid var(--soleil); font-size: 24px; line-height: 1.35; color: var(--texte); }
+.film .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.film .col { background: var(--blanc); border: 2px solid var(--trait); border-radius: 22px; padding: 22px 24px; }
+.film .col h2 { font-size: 30px; margin: 0 0 10px; color: var(--encre); display: flex; gap: 10px; align-items: center; }
+.film .col h2 svg { width: 34px; height: 34px; }
+.film .col li, .film .col p { font-size: 23px; line-height: 1.35; color: var(--texte); }
+.film .col ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.film .col code { font-size: 20px; overflow-wrap: anywhere; }
+.film table { border-collapse: collapse; font-size: 25px; background: var(--blanc); border-radius: 18px; overflow: hidden; }
+.film th, .film td { padding: 14px 18px; border-bottom: 2px solid var(--trait); text-align: left; color: var(--encre); }
+.film th { font-size: 22px; color: var(--doux); font-weight: 500; }
+.film td.no { color: var(--refus); font-weight: 600; }
+.film ol.tasks { margin: 0; padding-left: 36px; font-size: 30px; line-height: 1.4; color: var(--encre); }
+.film .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.film .door { background: var(--blanc); border: 2px solid var(--trait); border-radius: 22px; padding: 26px 30px; }
+.film .door b { display: block; font-size: 32px; color: var(--encre); }
+.film .door span { font-size: 26px; color: var(--lac); }
+.film .url { font-size: 40px; color: var(--lac); font-weight: 600; }
+.film pre.cmd { margin: 0; background: var(--nuit); color: #ffffff; font-family: var(--mono); font-size: 32px; padding: 20px 26px; border-radius: 16px; }

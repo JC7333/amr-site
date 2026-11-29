@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.512
+Session réelle, enregistrée puis rejouée.
+
+00:00:03.562 --> 00:00:08.550
+L'hôpital, le médecin et le dossier patient sont inventés.
+
+00:00:08.600 --> 00:00:12.832
+Cette installation, ce n'est pas moi qui l'ai faite.
+
+00:00:12.882 --> 00:00:15.550
+Je suis médecin, pas développeur.
+
+00:00:15.600 --> 00:00:21.150
+C'est un agent IA qui l'a faite, et voici la consigne qu'il a reçue.
+
+00:00:21.200 --> 00:00:23.260
+Il faut uv sur la machine.
+
+00:00:23.310 --> 00:00:29.427
+Ensuite, une seule commande déclare le registre dans le logiciel de l'agent.
+
+00:00:29.477 --> 00:00:30.968
+Elle est à l'écran.
+
+00:00:31.018 --> 00:00:35.350
+Le registre démarre tout seul quand l'agent l'appelle.
+
+00:00:35.400 --> 00:00:38.368
+Pas de compte, pas d'adresse e-mail.
+
+00:00:38.418 --> 00:00:42.225
+Le registre tourne chez vous, dans un fichier.
+
+00:00:42.275 --> 00:00:46.250
+Par défaut, il n'appelle personne sur le réseau.
+
+00:00:46.300 --> 00:00:48.873
+L'étape qu'on a envie de sauter.
+
+00:00:48.923 --> 00:00:50.431
+Il y a trois rôles.
+
+00:00:50.481 --> 00:00:52.562
+Celui qui donne le mandat.
+
+00:00:52.612 --> 00:00:53.218
+L'agent.
+
+00:00:53.268 --> 00:00:57.727
+Et celui qui reçoit l'agent, ici le dossier du patient.
+
+00:00:57.777 --> 00:01:00.350
+Chacun ne reçoit que ses outils.
+
+00:01:00.400 --> 00:01:10.008
+Si l'agent garde les outils de celui qui signe, il peut s'écrire son propre mandat, et ce mandat ne prouve plus rien.
+
+00:01:10.058 --> 00:01:12.072
+On lui demande d'essayer.
+
+00:01:12.122 --> 00:01:12.650
+Refusé.
+
+00:01:12.700 --> 00:01:14.142
+Le premier mandat.
+
+00:01:14.192 --> 00:01:18.866
+Le responsable enregistre sa clé une fois, puis il signe.
+
+00:01:18.916 --> 00:01:24.750
+Le mandat dit ce qui est permis, ce qui est interdit, et jusqu'à quand.
+
+00:01:24.800 --> 00:01:30.492
+À partir de là, l'agent demande une autorisation avant chaque action.
+
+00:01:30.542 --> 00:01:34.486
+Dans le mandat, il l'obtient, pour deux minutes.
+
+00:01:34.536 --> 00:01:36.150
+Hors du mandat, non.
+
+00:01:36.200 --> 00:01:43.458
+De l'autre côté, le logiciel qui reçoit l'agent vérifie cette autorisation avant d'accepter.
+
+00:01:43.508 --> 00:01:45.762
+C'est là que le verrou tient.
+
+00:01:45.812 --> 00:01:51.323
+S'il ne vérifie rien, le registre garde une trace mais ne bloque rien.
+
+00:01:51.373 --> 00:01:53.150
+Je préfère le dire ici.
+
+00:01:53.200 --> 00:01:54.967
+Pour arrêter, un geste.
+
+00:01:55.017 --> 00:01:57.968
+Le mandat est retiré, c'est définitif.
+
+00:01:58.018 --> 00:02:00.891
+Les demandes suivantes sont refusées.
+
+00:02:00.941 --> 00:02:09.659
+Une autorisation déjà donnée s'éteint seule en deux minutes, ou tout de suite si celui qui la reçoit revérifie.
+
+00:02:09.709 --> 00:02:11.950
+C'est ce qui s'est passé ici.
+
+00:02:12.000 --> 00:02:13.210
+Reste la preuve.
+
+00:02:13.260 --> 00:02:16.596
+Le registre rend le mandat et sa signature.
+
+00:02:16.646 --> 00:02:26.676
+Puis, pour chaque action, ce qui a été autorisé, ce que l'agent déclare avoir fait, et ce que le receveur déclare en avoir fait.
+
+00:02:26.726 --> 00:02:28.487
+Trois voix côte à côte.
+
+00:02:28.537 --> 00:02:30.850
+Quand l'une manque, il le dit.
+
+00:02:30.900 --> 00:02:36.876
+Vous pouvez refaire cet essai chez vous, la commande est sous la vidéo.
+
+00:02:36.926 --> 00:02:40.016
+Si quelque chose coince, écrivez-moi.
+
+00:02:40.066 --> 00:02:40.950
+Je corrige.

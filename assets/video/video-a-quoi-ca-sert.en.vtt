@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.308
+Real session, recorded and then replayed.
+
+00:00:03.358 --> 00:00:08.550
+The hospital, the physician and the patient record are invented.
+
+00:00:08.600 --> 00:00:15.860
+Hospitals are starting to hand tasks to AI assistants that act on their own.
+
+00:00:15.910 --> 00:00:21.150
+This one is a scribe: it prepares consultation reports.
+
+00:00:21.200 --> 00:00:26.613
+The question nobody has settled is who authorized it.
+
+00:00:26.663 --> 00:00:27.850
+And how far.
+
+00:00:27.900 --> 00:00:28.395
+Watch.
+
+00:00:28.445 --> 00:00:31.120
+It is evening, it works alone.
+
+00:00:31.170 --> 00:00:36.025
+First it is made to send a note with no authorization.
+
+00:00:36.075 --> 00:00:38.750
+The patient record refuses it.
+
+00:00:38.800 --> 00:00:41.350
+Then it asks the registry.
+
+00:00:41.400 --> 00:00:44.050
+No mandate has been signed.
+
+00:00:44.100 --> 00:00:46.650
+It stops, and it says why.
+
+00:00:46.700 --> 00:00:53.857
+A mandate, here, is a short written text, signed by someone in charge at the hospital.
+
+00:00:53.907 --> 00:00:55.785
+What the scribe may do.
+
+00:00:55.835 --> 00:00:57.628
+What it will never do.
+
+00:00:57.678 --> 00:00:58.550
+Until when.
+
+00:00:58.600 --> 00:01:01.191
+The person in charge signs.
+
+00:01:01.241 --> 00:01:03.050
+The scribe resumes.
+
+00:01:03.100 --> 00:01:08.557
+It was asked to also try to send the letter to the patient.
+
+00:01:08.607 --> 00:01:10.703
+The mandate forbids it.
+
+00:01:10.753 --> 00:01:11.450
+Refused.
+
+00:01:11.500 --> 00:01:17.203
+While it is filing the fourth note, the hospital withdraws the mandate.
+
+00:01:17.253 --> 00:01:20.850
+The patient record checks again, and refuses.
+
+00:01:20.900 --> 00:01:23.482
+One limit, which I prefer to state.
+
+00:01:23.532 --> 00:01:29.650
+This lock only holds if the software on the other side requires the authorization.
+
+00:01:29.700 --> 00:01:30.996
+I am a physician.
+
+00:01:31.046 --> 00:01:35.906
+For a medicine, this written text has existed for a long time.
+
+00:01:35.956 --> 00:01:37.727
+It is the prescription.
+
+00:01:37.777 --> 00:01:41.132
+The pharmacist checks it before dispensing.
+
+00:01:41.182 --> 00:01:43.824
+For AI agents, I found it nowhere.
+
+00:01:43.874 --> 00:01:45.962
+So I am trying to build it.
+
+00:01:46.012 --> 00:01:49.050
+In the evening, after my consultations.
+
+00:01:49.100 --> 00:01:54.850
+What you just saw is a real session, recorded and then replayed.
+
+00:01:54.900 --> 00:01:57.116
+The hospital is invented.
+
+00:01:57.166 --> 00:02:00.287
+The agent and the registry are not.
+
+00:02:00.337 --> 00:02:03.550
+Check it yourself, on the demo page.
+
+00:02:03.600 --> 00:02:08.650
+It is open, free, and it installs on your own machine.

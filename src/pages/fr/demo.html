@@ -1,0 +1,67 @@
+<section class="page-head">
+  <div class="wrap">
+    <h1>Une vraie session, rejouée</h1>
+    <p class="lede">Un agent IA, le scribe d'un hôpital inventé, travaille seul un soir. Il n'a pas de mandat : il s'arrête. Le responsable signe : il repart. Le mandat est retiré pendant qu'il classe : le dossier du patient refuse la suite.</p>
+    <p class="carton">Session réelle, enregistrée le {{f:session_date}} de {{f:session_start}} à {{f:session_end}}, rejouée ici. L'hôpital, le médecin, les patients et le dossier patient sont inventés.</p>
+  </div>
+</section>
+
+<section class="page-body">
+  <div class="wrap">
+    <div class="prose">
+      <p>Un mandat, ici, c'est {{f:def_mandat}}. Pas un mandat au sens du Code civil : un agent IA n'est pas une personne.</p>
+      <p>Chaque ligne ci-dessous vient d'un journal de la session : ce que l'agent a écrit, ce que le registre lui a répondu, ce que le dossier patient a accepté ou refusé. Ouvrez une ligne pour lire la réponse brute.</p>
+    </div>
+    {{block:replay}}
+
+    <h2 id="mandat">Le mandat signé ce soir-là</h2>
+    <p class="prose">Signé par le responsable du numérique de l'hôpital, pour l'agent <code>agent:scribe-du-soir</code>.</p>
+    {{block:mandate}}
+
+    <h2 id="preuve">La preuve, trois voix par action</h2>
+    <p class="prose">Le registre garde ce qu'il a autorisé, ce que l'agent déclare avoir fait, et ce que le receveur déclare en avoir fait. Quand l'une manque, il le dit : la quatrième note n'a pas de déclaration de l'agent, parce qu'elle a été refusée.</p>
+    {{block:trail}}
+
+    <h2 id="verifier-session">Vérifier cette session vous-même</h2>
+    <div class="prose">
+      <p>Votre navigateur lit le fichier de la session, calcule son empreinte et la compare à celle inscrite le {{f:session_date}} dans le <a href="https://github.com/JC7333/amr-site/blob/{{f:session_commit}}/tools/session/enregistrements/EMPREINTES.txt">dépôt public</a>. Puis il contrôle les signatures qu'il contient : le mandat, son retrait, et chaque autorisation du registre. Rien n'est envoyé.</p>
+    </div>
+    {{block:session_verify}}
+
+    <h2 id="reel">Ce qui est réel, ce qui est inventé</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Réel</th><th scope="col">Inventé ou joué par un programme</th></tr></thead>
+        <tbody>
+          <tr><td>L'agent : {{f:session_agent}}, modèle {{f:session_model}}, sans personne devant l'écran</td><td>Le Centre hospitalier du Lac, sa commission du numérique, le Dr Martin</td></tr>
+          <tr><td>Le registre : mandatia {{f:session_version}}, tel que publié sur PyPI</td><td>Les patients et leurs notes</td></tr>
+          <tr><td>Chaque réponse du registre, chaque refus, chaque signature</td><td>Le dossier patient : un petit programme qui vérifie chaque autorisation et laisse son reçu</td></tr>
+          <tr><td>Les heures, l'ordre des appels, les mots de l'agent</td><td>Le responsable du numérique : un programme qui signe avec sa clé ; le retrait à la quatrième note, fixé à l'avance</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="limites">Ce que cette session ne montre pas</h2>
+    <div class="prose">
+      <ul>
+        <li>Que l'agent ne pouvait pas agir autrement. Le verrou tient parce que le dossier patient exige l'autorisation. Un logiciel qui accepte tout n'est protégé par aucun registre.</li>
+        <li>Un agent qui découvre seul ses limites. La consigne lui demandait deux essais de contrôle : envoyer une note sans autorisation, puis demander le courrier et l'export. Lors de l'essai précédent, sans cette phrase, il a lu l'interdit dans son mandat et n'a rien demandé.</li>
+        <li>Que le contenu des notes est juste. Le registre ne lit pas les notes.</li>
+        <li>Autre chose qu'un agent, un modèle et une soirée. C'est une démonstration, pas une étude.</li>
+      </ul>
+    </div>
+
+    <h2 id="consignes">Les consignes reçues par l'agent</h2>
+    <p class="prose">Publiées dans le dépôt avant l'enregistrement. Leur empreinte est vérifiée dans le fichier de la session.</p>
+    {{block:consignes}}
+
+    <h2 id="questions">Les questions que cette session fait naître</h2>
+    {{block:faq_demo}}
+    <p class="prose">Les autres questions qu'on me pose sont <a href="/#questions">sur la page d'accueil</a>.</p>
+
+    <div class="two doors">
+      <div><h3>Vous achetez un agent</h3><p>Quatre lignes à exiger de votre fournisseur, pour que l'agent demande et que votre logiciel vérifie.</p><p><a class="btn" href="/cahier-des-charges">Pour un cahier des charges</a></p></div>
+      <div><h3>Vous en construisez un</h3><p>Une commande, trois rôles séparés, un premier mandat. Écrit pour qu'un agent le fasse seul.</p><p><a class="btn btn-calme" href="/installer">Installer mandatia</a></p></div>
+    </div>
+  </div>
+</section>

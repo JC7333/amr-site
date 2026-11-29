@@ -136,6 +136,18 @@ class Session:
                     except ValueError:
                         continue
                     session_id = lu.get("session_id") or session_id
+                    if self.agent == "claude" and lu.get("type") == "system" and lu.get("subtype") == "init":
+                        # Garde-fou (décision d'Audric du 29/11/2026 : aucun crédit API) : la session
+                        # s'arrête avant la première requête au modèle si elle n'est pas sur l'abonnement.
+                        source = lu.get("apiKeySource")
+                        self.noter(f"agent : connexion de la session {nom}", apiKeySource=source, modele=lu.get("model"))
+                        if source not in (None, "none"):
+                            proc.kill()
+                            await proc.wait()
+                            raise SystemExit(
+                                f"ARRÊT : Claude Code est connecté en facturation API ({source}), pas sur l'abonnement. "
+                                "Rien n'a été envoyé au modèle. Dans claude : /logout, puis /login et choisir l'abonnement Claude (Pro, Max)."
+                            )
                     if lu.get("type") == "assistant":
                         for bloc in lu.get("message", {}).get("content", []):
                             if bloc.get("type") == "tool_use":
@@ -420,7 +432,17 @@ def verifier(archive: Path) -> int:
                     textes = [contenu] if isinstance(contenu, str) else [c.get("text", "") for c in contenu or [] if isinstance(c, dict)]
                     for texte in textes:
                         vus += 1
-                        if not any(e in texte for e in ecoute):
+                        # Claude Code montre au modèle le contenu structuré du serveur MCP,
+                        # {"result": "<texte>"} (constaté le 29/11/2026, Claude Code 2.1.332) :
+                        # on compare le texte qu'il enveloppe, à l'identique.
+                        try:
+                            lu = json.loads(texte)
+                        except ValueError:
+                            lu = None
+                        if isinstance(lu, dict) and set(lu) == {"result"} and isinstance(lu["result"], str):
+                            if lu["result"] not in ecoute:
+                                defauts.append(f"{nom} : réponse du registre absente de l'écoute : {texte[:80]}")
+                        elif not any(e in texte for e in ecoute):
                             defauts.append(f"{nom} : réponse du registre absente de l'écoute : {texte[:80]}")
     if vus == 0:
         defauts.append("aucune réponse du registre dans les sessions du scribe")
