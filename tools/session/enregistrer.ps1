@@ -27,7 +27,17 @@ if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
 }
 uv --version
 
-Etape "3. Kit d'enregistrement au commit $Commit"
+Etape "3. Version 0.1.3 d'AMR sur PyPI"
+try {
+  Invoke-WebRequest -UseBasicParsing "https://pypi.org/pypi/mandatia/0.1.3/json" | Out-Null
+  Write-Host "mandatia 0.1.3 est publiée."
+} catch {
+  Write-Host "La version 0.1.3 n'est pas encore publiée sur PyPI." -ForegroundColor Red
+  Write-Host "Fais d'abord les gestes sur GitHub (fusion de la demande #22, version v0.1.3, Approve), attends que l'action soit verte, puis relance."
+  exit 1
+}
+
+Etape "4. Kit d'enregistrement au commit $Commit"
 $bureau = [Environment]::GetFolderPath("Desktop")
 $racine = Join-Path $bureau "mandatia-demo"
 New-Item -ItemType Directory -Force -Path $racine | Out-Null
@@ -38,7 +48,7 @@ $kit = Get-ChildItem $racine -Directory | Where-Object { $_.Name -like "amr-site
 $session = Join-Path $kit.FullName "tools\session"
 Write-Host "Kit : $session"
 
-Etape "4. Enregistrement (10 à 25 minutes, tu peux laisser l'écran)"
+Etape "5. Enregistrement (10 à 25 minutes, tu peux laisser l'écran)"
 $sortie = Join-Path $racine ("session-" + (Get-Date -Format "yyyy-MM-dd-HHmm"))
 $env:PYTHONUTF8 = "1"
 Push-Location $session
@@ -46,7 +56,7 @@ uv run --no-project --python 3.12 --with "mandatia==0.1.3" python enregistrer.py
 $code = $LASTEXITCODE
 Pop-Location
 
-Etape "5. Fichier à transmettre"
+Etape "6. Fichier à transmettre"
 $fichier = Get-ChildItem $sortie -Filter "session-*.zip" -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($fichier) {
   Write-Host "Joins ce fichier dans la conversation Claude :" -ForegroundColor Green
