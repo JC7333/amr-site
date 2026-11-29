@@ -8,11 +8,14 @@ chez un tiers, aucun style ni script en ligne, liens internes et ancres valides,
 un seul titre principal, voix d'Audric (pas de tiret long, pas de formule interdite),
 nom public « mandatia » (jamais « AMR » dans une page, décision du 29/11/2026),
 décisions du 13/11/2026 (ni « mandat légal », ni article 1984, ni « conforme », ni
-« opposable » dans les pages nouvelles), démonstration réellement signée.
+« opposable » dans les pages nouvelles), démonstration réellement signée, session
+rejouée (page Démo) identique au zip publié, à son empreinte et à ses signatures.
 """
 
 import base64
 import hashlib
+import io
+import zipfile
 import json
 import re
 import sys
@@ -84,8 +87,10 @@ class Page(HTMLParser):
                 self.canonical = a.get("href")
             elif rel not in ("alternate",):
                 self.resources.append(a.get("href", ""))
-        if tag in ("img", "source", "iframe", "video", "audio"):
+        if tag in ("img", "source", "iframe", "track"):
             self.resources.append(a.get("src", ""))
+        if tag in ("video", "audio"):
+            self.resources += [a[k] for k in ("src", "poster") if a.get(k)]
             if tag == "img" and "alt" not in a:
                 self.noalt += 1
         if tag == "a" and a.get("href"):
@@ -226,6 +231,41 @@ def demo_content(mandates, demo, today):
     return errors
 
 
+def check_session(session):
+    """La page Démo rejoue un zip : il doit être celui de l'empreinte publiée, ses signatures
+    doivent tenir, et le rejeu doit être ce que tools/make_session_replay.py en tire."""
+    errors = []
+    published = dict(line.split()[::-1] for line in session["empreintes"].splitlines() if line.strip())
+    name = session["name"]
+    if hashlib.sha256(session["zip"]).hexdigest() != published.get(name):
+        return [f"session : empreinte de {name} différente de celle d'EMPREINTES.txt"]
+    if session["replay"] != session["replay_fresh"]:
+        errors.append("session : assets/demo/session/replay.json pas à jour (python tools/make_session_replay.py)")
+    z = zipfile.ZipFile(io.BytesIO(session["zip"]))
+    proof = json.loads(z.read("registre/preuve.json"))
+    key = json.loads(z.read("registre/cle-publique-registre.json"))["public_key_jwk"]
+    ps, rv = proof["mandate"]["principal_signature"], proof["mandate"]["revocation"]["principal_signature"]
+    if not ed25519_verify(b64u(ps["public_key"]), ps["payload"].encode(), b64u(ps["signature"])):
+        errors.append("session : la signature du mandat ne correspond pas à la clé du mandant")
+    if not ed25519_verify(b64u(ps["public_key"]), rv["payload"].encode(), b64u(rv["signature"])):
+        errors.append("session : la signature du retrait ne correspond pas à la clé du mandant")
+    tokens = []
+    for line in z.read("registre/journal-registre-agent.jsonl").decode("utf-8").splitlines():
+        row = json.loads(line) if line.strip() else {}
+        if row.get("sens") != "serveur>client":
+            continue
+        for part in (json.loads(row["brut"]).get("result") or {}).get("content", []) or []:
+            if part.get("type") == "text" and '"token"' in part.get("text", ""):
+                tokens.append(json.loads(part["text"])["token"])
+    if not tokens:
+        errors.append("session : aucune autorisation du registre dans le journal de l'agent")
+    for token in dict.fromkeys(tokens):
+        head, payload, sig = token.split(".")
+        if not ed25519_verify(b64u(key["x"]), f"{head}.{payload}".encode(), b64u(sig)):
+            errors.append(f"session : l'autorisation {token[-12:]} n'est pas signée par la clé du registre")
+    return errors
+
+
 def check(files, fresh, demo_files, today=None):
     """files : nom -> contenu sur le disque ; fresh : nom -> contenu que src/ produit maintenant."""
     today = today or datetime.now(timezone.utc)
@@ -274,7 +314,7 @@ def check(files, fresh, demo_files, today=None):
             if not href.startswith("/"):
                 errors.append(f"{name} : lien relatif ({href}), écrire une adresse qui commence par /")
                 continue
-            if href.endswith((".txt", ".xml", ".jws", ".json", ".pem", ".png", ".svg")):
+            if href.endswith((".txt", ".xml", ".jws", ".json", ".pem", ".png", ".svg", ".zip", ".mp4", ".vtt", ".jpg")):
                 if href.lstrip("/") not in files and not (ROOT / href.lstrip("/")).exists():
                     errors.append(f"{name} : fichier introuvable ({href})")
                 continue
@@ -315,6 +355,7 @@ def check(files, fresh, demo_files, today=None):
         if pid != "notfound" and f"{build.SITE}{build.URL[(pid, lang)]}</loc>" not in sitemap:
             errors.append(f"sitemap.xml : page absente ({out})")
     errors += check_demo(demo_files["jws"], demo_files["key"], demo_files["demo"], today)
+    errors += check_session(demo_files["session"])
     try:
         headers = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["headers"][0]["headers"]
         if not any(h["key"] == "Content-Security-Policy" and "default-src 'self'" in h["value"] for h in headers):
@@ -329,8 +370,20 @@ def on_disk():
     files = {name: (ROOT / name).read_text(encoding="utf-8") if (ROOT / name).exists() else None for name in fresh}
     demo = {"jws": (ROOT / "assets/demo/registry-snapshot.jws").read_text(encoding="utf-8"),
             "key": json.loads((ROOT / "assets/demo/registry-key.json").read_text(encoding="utf-8")),
-            "demo": json.loads((ROOT / "assets/demo/lock-demo.json").read_text(encoding="utf-8"))}
+            "demo": json.loads((ROOT / "assets/demo/lock-demo.json").read_text(encoding="utf-8")),
+            "session": session_on_disk()}
     return files, fresh, demo
+
+
+def session_on_disk():
+    sys.path.insert(0, str(ROOT / "tools"))
+    import make_session_replay as replay
+    served = ROOT / "assets/demo/session" / replay.ZIP_NAME
+    fresh = replay.outputs()
+    return {"name": replay.ZIP_NAME, "zip": served.read_bytes() if served.exists() else b"",
+            "empreintes": (replay.REC / "EMPREINTES.txt").read_text(encoding="utf-8"),
+            "replay": (ROOT / "assets/demo/session/replay.json").read_bytes(),
+            "replay_fresh": fresh[replay.OUT / "replay.json"]}
 
 
 def selftest():
@@ -359,6 +412,21 @@ def selftest():
         text = text.replace('"max_amount": "100"', '"max_amount": "100000"')
         forged_payload = base64.urlsafe_b64encode(text.encode()).decode().rstrip("=")
         return files, fresh, dict(demo, jws=f"{head}.{forged_payload}.{sig}")
+
+    def forged_session():
+        """Le mandat de la session réécrit à 240 heures dans un zip refait : l'empreinte publiée
+        est remplacée par la sienne, pour éprouver le contrôle de signature seul."""
+        src = zipfile.ZipFile(io.BytesIO(demo["session"]["zip"]))
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as dst:
+            for item in src.infolist():
+                data = src.read(item)
+                if item.filename == "registre/preuve.json":
+                    data = data.replace(b'\\"duration_hours\\":24.0', b'\\"duration_hours\\":240.0')
+                dst.writestr(item, data)
+        raw = out.getvalue()
+        return files, fresh, dict(demo, session=dict(demo["session"], zip=raw,
+                                                    empreintes=f"{hashlib.sha256(raw).hexdigest()}  {demo['session']['name']}\n"))
 
     cases = [
         ("page modifiée à la main sans passer par src/", "pas à jour", stale),
@@ -391,6 +459,13 @@ def selftest():
         ("formule de machine", "voix d'Audric", lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "N'hésitez pas à m'écrire."))),
         ("second titre principal", "titre(s) principal", lambda: both(lambda h: h.replace("<h2>Quatre temps", "<h1>Quatre temps").replace("dans cet ordre</h2>", "dans cet ordre</h1>"))),
         ("instantané falsifié (plafond 100 000 €)", "signature", forged),
+        ("zip de la session abîmé d'un octet", "session : empreinte", lambda: (files, fresh, dict(demo, session=dict(
+            demo["session"], zip=demo["session"]["zip"][:300] + bytes([demo["session"]["zip"][300] ^ 1]) + demo["session"]["zip"][301:])))),
+        ("rejeu de la session modifié à la main", "replay.json pas à jour", lambda: (files, fresh, dict(demo, session=dict(
+            demo["session"], replay=demo["session"]["replay"].replace("Refusé.".encode(), "Accordé.".encode(), 1))))),
+        ("mandat de la session falsifié (240 heures)", "signature du mandat", forged_session),
+        ("affiche d'une vidéo absente", "ressource introuvable",
+         lambda: both(lambda h: h.replace("/assets/video/video-a-quoi-ca-sert.jpg", "/assets/video/absente.jpg"))),
         ("démonstration proche de l'expiration", "expire dans moins de 45 jours",
          lambda: (files, fresh, demo)),
     ]

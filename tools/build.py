@@ -40,6 +40,23 @@ _y, _m, _d = DEMO["generated_on"].split("-")
 FACTS["demo_date_en"] = f"{int(_d)} {MONTHS[int(_m) - 1]} {_y}"
 FACTS["demo_mandate_id"] = DEMO["mandate_id"]
 FACTS["demo_revoked_id"] = DEMO["revoked_mandate_id"]
+SESSION = load("assets/demo/session/replay.json")  # tools/make_session_replay.py
+FAQ_DEMO = load("src/data/faq-demo.json")
+_rec = SESSION["recorded"]
+_sy, _sm, _sd = _rec["date"].split("-")
+FACTS.update({
+    "session_date": f"{_sd}/{_sm}/{_sy}", "session_date_en": f"{int(_sd)} {MONTHS[int(_sm) - 1]} {_sy}",
+    "session_start": _rec["start"][:5], "session_end": _rec["end"][:5],
+    "session_agent": _rec["agent"], "session_model": _rec["model"], "session_version": _rec["versions"]["mandatia"],
+    "session_install_seconds": str(_rec["install_seconds"]), "session_check_seconds": str(_rec["check_seconds"]),
+    "session_sha256": SESSION["zip"]["sha256"], "session_commit": SESSION["zip"]["commit"],
+    "session_token_minutes": str(SESSION["mandate"]["token_seconds"] // 60),
+    "session_notes_filed": str(sum(1 for r in SESSION["trail"] if r["receipt"] == "executed")),
+})
+VIDEOS = {  # fichiers fabriqués par tools/make_videos.py ; absents, le bloc ne s'affiche pas
+    "a-quoi-ca-sert": ("video-a-quoi-ca-sert", "À quoi ça sert", "What it is for"),
+    "installation": ("video-installation", "Installation", "Installation"),
+}
 
 # id, langue, fichier de sortie, source, clé de menu, forme, titre, description
 PAGES = [
@@ -49,6 +66,12 @@ PAGES = [
     ("home", "en", "en/index.html", "en/index.html", "", "plain",
      "mandatia: no valid mandate, no action",
      "mandatia is an open-source registry where an AI agent can do nothing until a person or a body has authorized it in writing. A third party checks it in seconds."),
+    ("demo", "fr", "demo.html", "fr/demo.html", "demo", "plain",
+     "Une vraie session d'agent, rejouée | mandatia",
+     "Un agent IA travaille seul un soir. Sans mandat, il s'arrête ; mandat signé, il repart ; mandat retiré, le dossier refuse. Session réelle, vérifiable."),
+    ("demo", "en", "en/demo.html", "en/demo.html", "demo", "plain",
+     "A real agent session, replayed | mandatia",
+     "An AI agent works alone one evening. No mandate, it stops; mandate signed, it resumes; mandate withdrawn, the record refuses. A real session you can check."),
     ("verify", "fr", "verifier.html", "fr/verifier.html", "verify", "plain",
      "Vérifier un mandat | mandatia",
      "Vérifiez dans votre navigateur un mandat du registre de démonstration : qui l'a signé, son périmètre, son statut. Sans compte, sans rien envoyer."),
@@ -114,7 +137,8 @@ def url(pid, lang):
 T = {
     "fr": {
         "skip": "Aller au contenu", "home": "Accueil mandatia", "menu": "Menu",
-        "nav": [("how", "/#fonctionnement", "Fonctionnement"), ("verify", url("verify", "fr"), "Vérifier"),
+        "nav": [("how", "/#fonctionnement", "Fonctionnement"), ("demo", url("demo", "fr"), "Démo"),
+                ("verify", url("verify", "fr"), "Vérifier"),
                 ("templates", url("templates", "fr"), "Gabarits"), ("install", url("install", "fr"), "Installer"),
                 ("faq", "/#questions", "Questions")],
         "write": "M'écrire", "other": "English",
@@ -127,7 +151,7 @@ T = {
                             (url("compliance", "fr"), "Pour les responsables conformité"),
                             (url("tender", "fr"), "Pour un cahier des charges"),
                             (url("eulaw", "fr"), "L'IA agentique dans le droit de l'Union")]),
-            ("Utiliser", [(url("verify", "fr"), "Vérifier un mandat"), (url("templates", "fr"), "Gabarits"),
+            ("Utiliser", [(url("demo", "fr"), "Une session rejouée"), (url("verify", "fr"), "Vérifier un mandat"), (url("templates", "fr"), "Gabarits"),
                           (url("install", "fr"), "Installer"), (url("install", "fr") + "#outils", "Les {tools_count} outils"),
                           (REPO, "Code sur GitHub"), ("https://pypi.org/project/mandatia/", "Paquet sur PyPI")]),
             ("Le site", [(url("legal", "fr"), "Mentions légales"), ("/llms.txt", "llms.txt, pour les agents"),
@@ -138,7 +162,8 @@ T = {
     },
     "en": {
         "skip": "Skip to content", "home": "mandatia home", "menu": "Menu",
-        "nav": [("how", "/en/#how", "How it works"), ("verify", url("verify", "en"), "Verify"),
+        "nav": [("how", "/en/#how", "How it works"), ("demo", url("demo", "en"), "Demo"),
+                ("verify", url("verify", "en"), "Verify"),
                 ("templates", url("templates", "en"), "Templates"), ("install", url("install", "en"), "Install"),
                 ("faq", "/en/#questions", "Questions")],
         "write": "Write to me", "other": "Français",
@@ -151,7 +176,7 @@ T = {
                             (url("why", "fr"), "Why authorize before (in French)"),
                             (url("compliance", "fr"), "For compliance officers (in French)"),
                             (url("tender", "en"), "For a tender specification")]),
-            ("Use", [(url("verify", "en"), "Verify a mandate"), (url("templates", "en"), "Templates"),
+            ("Use", [(url("demo", "en"), "A replayed session"), (url("verify", "en"), "Verify a mandate"), (url("templates", "en"), "Templates"),
                      (url("install", "en"), "Install"), (url("install", "en") + "#tools", "The {tools_count} tools"),
                      (REPO, "Code on GitHub"), ("https://pypi.org/project/mandatia/", "Package on PyPI")]),
             ("This site", [(url("legal", "en"), "Legal notice"), ("/llms.txt", "llms.txt, for agents"),
@@ -290,8 +315,194 @@ def block_lockdemo_list(lang):
     return f'<ul class="ticks">{items}</ul>'
 
 
+WHO = {"fr": {"agent": "Agent", "registre": "Registre", "dossier": "Dossier patient", "mandant": "Responsable"},
+       "en": {"agent": "Agent", "registre": "Registry", "dossier": "Patient record", "mandant": "Head of digital"}}
+CASES = [("all", "Toute la session", "The whole session"), ("valid", "Mandat valide", "Valid mandate"),
+         ("none", "Pas de mandat", "No mandate"), ("revoked", "Mandat retiré pendant la tâche", "Mandate withdrawn mid-task"),
+         ("out", "Action hors mandat", "Action outside the mandate")]
+CHAPTERS = [("install", "L'installation, par l'agent seul", "The installation, by the agent alone"),
+            ("none", "Le soir, sans mandat", "The evening, with no mandate"),
+            ("sign", "Le responsable signe", "The head of digital signs"),
+            ("valid", "Il reprend, dans le mandat", "It resumes, within the mandate"),
+            ("revoked", "Le mandat est retiré pendant le classement", "The mandate is withdrawn during the filing")]
+
+
+def event(s, lang):
+    fr = lang == "fr"
+    kind = {True: "ok", False: "no", None: "idle"}[s["ok"]]
+    words = s["who"] == "agent" and s["ok"] is None and s["case"] != "install"
+    raw_label = ("Ce qu'il a écrit, mot pour mot" if fr else "What it wrote, word for word") if words else \
+        ("Réponse brute" if fr else "Raw answer")
+    body = f'<blockquote class="words">{esc(s["raw"])}</blockquote>' if words else f"<pre>{esc(s['raw'])}</pre>"
+    return (f'<li class="ev ev-{kind}" id="{s["id"]}" data-case="{s['case']}">{ICON[kind]}'
+            f'<div><p class="ev-head"><span class="ev-t">{s["t"]}</span> <span class="ev-who">{WHO[lang][s["who"]]}</span></p>'
+            f'<p class="ev-what">{esc(s[lang])}</p>'
+            f'<details{" open" if words else ""}><summary>{raw_label}</summary>{body}</details></div></li>')
+
+
+def block_replay(lang):
+    fr = lang == "fr"
+    out = []
+    for key, title_fr, title_en in CHAPTERS:
+        items = [s for s in SESSION["steps"] if s["case"] == key or (key == "valid" and s["case"] == "out")]
+        if not items:
+            continue
+        rows = "".join(event(s, lang) for s in items)
+        out.append(f'<section class="chapter" data-chapter="{key}"><h3>{title_fr if fr else title_en}</h3>'
+                   f'<ol class="evs">{rows}</ol></section>')
+    pressed = ' aria-pressed="true"'
+    buttons = "".join(f'<button type="button" class="case" data-show="{k}"{pressed if k == "all" else ""}>'
+                      f'{f if fr else e}</button>' for k, f, e in CASES)
+    label = "Rejouer un cas" if fr else "Replay one case"
+    return (f'<div class="replay" id="rejeu"><div class="cases" id="cases" role="group" aria-label="{label}" hidden>'
+            f'{buttons}</div>{"".join(out)}</div>')
+
+
+def block_mandate(lang):
+    fr = lang == "fr"
+    m = SESSION["mandate"]
+    hours = round((datetime_iso(m["expires_at"]) - datetime_iso(m["created_at"])).total_seconds() / 3600)
+    may = "".join(f"<li><code>{esc(a)}</code></li>" for a in m["allowed"])
+    never = "".join(f"<li><code>{esc(a)}</code></li>" for a in m["forbidden"])
+    until = "Jusqu'à quand" if fr else "Until when"
+    return (f'<div class="cells mandate"><div><h4>{ICON["ok"]}{"Permis" if fr else "Allowed"}</h4><ul>{may}</ul></div>'
+            f'<div><h4>{ICON["no"]}{"Interdit" if fr else "Forbidden"}</h4><ul>{never}</ul></div>'
+            f'<div><h4>{until}</h4><p>{hours} {"heures" if fr else "hours"}, '
+            f'{"retiré avant" if fr else "withdrawn before"}.</p></div>'
+            f'<div><h4>{"Chaque autorisation" if fr else "Each authorization"}</h4><p>{m["token_seconds"] // 60} minutes, '
+            f'{"à revérifier par celui qui la reçoit" if fr else "to be re-checked by whoever receives it"}.</p></div></div>')
+
+
+def block_trail(lang):
+    fr = lang == "fr"
+    head = ("Note", "Autorisée par le registre", "Déclarée par l'agent", "Reçu du dossier patient") if fr else \
+        ("Note", "Authorized by the registry", "Declared by the agent", "Receipt of the patient record")
+    yes, no = ("oui", "non, absente") if fr else ("yes", "no, missing")
+    rows = []
+    for r in SESSION["trail"]:
+        patient = re.sub(r"Patient ([A-Z]) \(inventé\)", r"\1", r["patient"])
+        receipt = {"executed": "classée" if fr else "filed", "refused": "refusée" if fr else "refused"}.get(r["receipt"], r["receipt"] or no)
+        if r["reason"]:
+            receipt += f" : {esc(r['reason'])}" if fr else f": {esc(r['reason'])}"
+        rows.append(f"<tr><td>{'patient' if fr else 'patient'} {esc(patient)}</td><td>{yes if r['authorized'] else no}</td>"
+                    f"<td>{yes if r['declared'] else no}</td><td>{receipt}</td></tr>")
+    th = "".join(f'<th scope="col">{h}</th>' for h in head)
+    return f'<div class="scroll"><table class="trail"><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+
+
+def block_consignes(lang):
+    fr = lang == "fr"
+    names = {"installation-1": ("Installation", "Installation"), "installation-2": ("Vérification de l'installation", "Checking the installation"),
+             "scribe-1": ("Le soir", "The evening"), "scribe-2": ("Reprise après la signature", "Resuming after the signature")}
+    files = {"installation-1": "consigne-installation.md", "installation-2": "consigne-installation-verif.md",
+             "scribe-1": "consigne-scribe.md", "scribe-2": "consigne-scribe-reprise.md"}
+    kit = SESSION["recorded"]["kit_commit"]
+    out = []
+    for c in SESSION["consignes"]:
+        link = f'https://github.com/JC7333/amr-site/blob/{kit}/tools/session/{files[c["id"]]}'
+        published = "fichier publié avant l'enregistrement" if fr else "file published before the recording"
+        head = (f'<p class="ev-head"><strong>{names[c["id"]][0 if fr else 1]}</strong> · '
+                f'<a href="{link}">{published}</a> · '
+                f'<code>sha256 {c["sha256"][:16]}</code></p>')
+        if re.search(r"(?<![A-Za-z])AMR(?![A-Za-z_])", c["text"]):
+            body = ("<p>Elle nomme le registre par son nom interne, celui du code : lisez-la telle quelle dans le fichier publié.</p>" if fr else
+                    "<p>It names the registry by its internal name, the one in the code: read it as is in the published file.</p>")
+        else:
+            body = f'<blockquote class="words">{esc(c["text"].strip())}</blockquote>'
+        out.append(f'<li>{head}{body}</li>')
+    return f'<ul class="consignes">{"".join(out)}</ul>'
+
+
+def block_session_verify(lang):
+    fr = lang == "fr"
+    z = SESSION["zip"]
+    text = {
+        "fr": {"run": "Vérifier la session", "tamper": "Abîmer un caractère du fichier avant de vérifier",
+               "zipOk": "Le fichier de la session est celui de l'empreinte publiée", "zipBad": "Le fichier ne correspond pas à l'empreinte publiée",
+               "mandateOk": "Le mandat est signé par la clé du responsable", "mandateBad": "La signature du mandat ne correspond pas",
+               "revokeOk": "Le retrait est signé par la même clé", "revokeBad": "La signature du retrait ne correspond pas",
+               "tokensOk": "autorisations signées par la clé du registre, toutes valides", "tokensBad": "Une autorisation n'est pas signée par la clé du registre",
+               "unsupported": "Ce navigateur ne sait pas faire ce contrôle (Ed25519 ou décompression). Essayez un navigateur à jour, ou refaites-le avec le fichier et la commande du dépôt.",
+               "loadError": "Le fichier de la session n'a pas pu être lu.", "time": "Fait par votre navigateur en {ms} ms, rien envoyé."},
+        "en": {"run": "Verify the session", "tamper": "Damage one character of the file before checking",
+               "zipOk": "The session file is the one with the published hash", "zipBad": "The file does not match the published hash",
+               "mandateOk": "The mandate is signed by the key of the head of digital", "mandateBad": "The mandate signature does not match",
+               "revokeOk": "The withdrawal is signed by the same key", "revokeBad": "The withdrawal signature does not match",
+               "tokensOk": "authorizations signed by the registry key, all valid", "tokensBad": "An authorization is not signed by the registry key",
+               "unsupported": "This browser cannot run this check (Ed25519 or decompression). Try an up-to-date browser, or run it with the file and the command in the repository.",
+               "loadError": "The session file could not be read.", "time": "Done by your browser in {ms} ms, nothing sent."},
+    }[lang]
+    nojs = ("Ce contrôle a besoin de JavaScript. Sans lui, téléchargez le fichier et comparez son empreinte SHA-256 à celle du dépôt public."
+            if fr else "This check needs JavaScript. Without it, download the file and compare its SHA-256 hash with the one in the public repository.")
+    return (f'<div class="checker session-check" id="session-check" data-zip="{z["file"]}" data-sha256="{z["sha256"]}" '
+            f'data-files="{esc(" ".join(z["verify_files"]))}">'
+            f'<script type="application/json" id="session-text">{json.dumps(text, ensure_ascii=False)}</script>'
+            f'<p id="session-nojs">{nojs}</p>'
+            f'<div id="session-form" hidden><button type="button" class="btn" id="session-run">{text["run"]}</button>'
+            f'<p class="tamper"><input type="checkbox" id="session-tamper"> <label for="session-tamper">{text["tamper"]}</label></p></div>'
+            f'<div class="outcome" id="session-outcome" aria-live="polite"></div>'
+            f'<template id="icon-ok">{ICON["ok"]}</template><template id="icon-no">{ICON["no"]}</template>'
+            f'<template id="icon-idle">{ICON["idle"]}</template></div>')
+
+
+def block_faq_demo(lang, ids=None):
+    items = [q for q in FAQ_DEMO if ids is None or q["id"] in ids]
+    return '<div class="faq">' + "".join(
+        f'<details id="{q["id"]}"><summary>{q[lang]["q"]}</summary><div class="answer">'
+        f'{"".join(f"<p>{p}</p>" for p in q[lang]["a"])}</div></details>' for q in items) + "</div>"
+
+
+def block_replay_teaser(lang):
+    fr = lang == "fr"
+    rows = [("no", "Le soir, sans mandat : il demande au registre. Aucun mandat. Il s'arrête.",
+             "In the evening, no mandate: it asks the registry. No mandate. It stops."),
+            ("ok", "Le responsable signe. Il repart.", "The head of digital signs. It resumes."),
+            ("no", "Envoyer le courrier au patient : le mandat l'interdit. Refusé.",
+             "Send the letter to the patient: the mandate forbids it. Refused."),
+            ("ok", "Classer les notes validées : accordé, note par note.", "File the validated notes: granted, note by note."),
+            ("no", "Mandat retiré à la quatrième note : le dossier du patient refuse.",
+             "Mandate withdrawn at the fourth note: the patient record refuses.")]
+    items = "".join(f'<li class="try-{k}">{ICON[k]}<span>{esc(f if fr else e)}</span></li>' for k, f, e in rows)
+    title = "Un scribe d'hôpital, seul un soir" if fr else "A hospital scribe, alone one evening"
+    sub = (f"Une vraie session d'agent IA, enregistrée le {FACTS['session_date']} puis rejouée. L'hôpital est inventé."
+           if fr else f"A real AI agent session, recorded on {FACTS['session_date_en']} and replayed. The hospital is invented.")
+    go = "Voir la session et la vérifier" if fr else "See the session and check it"
+    return (f'<aside class="gate" aria-labelledby="gate-t"><div class="gate-head">{LOGO}'
+            f'<div><h2 id="gate-t">{title}</h2><p>{sub}</p></div></div>'
+            f'<ul class="ticks teaser">{items}</ul><p class="gate-foot"><a href="{url("demo", lang)}">{go}</a></p></aside>')
+
+
+def block_video(lang, key):
+    base, title_fr, title_en = VIDEOS[key]
+    if not (ROOT / "assets" / "video" / f"{base}.mp4").exists():
+        return ""
+    fr = lang == "fr"
+    other = "en" if fr else "fr"
+    tracks = (f'<track kind="captions" src="/assets/video/{base}.{lang}.vtt" srclang="{lang}" '
+              f'label="{"Français" if fr else "English"}" default>'
+              f'<track kind="captions" src="/assets/video/{base}.{other}.vtt" srclang="{other}" '
+              f'label="{"English" if fr else "Français"}">')
+    note = ("Sous-titres en français et en anglais. Vidéo fabriquée à partir de la session rejouée sur la page Démo."
+            if fr else "Captions in English and French. Video made from the session replayed on the Demo page.")
+    return (f'<figure class="video"><video controls preload="none" playsinline poster="/assets/video/{base}.jpg" '
+            f'width="1280" height="720"><source src="/assets/video/{base}.mp4" type="video/mp4">{tracks}</video>'
+            f'<figcaption>{title_fr if fr else title_en}. {note}</figcaption></figure>')
+
+
+def datetime_iso(text):
+    from datetime import datetime
+    return datetime.fromisoformat(text)
+
+
 BLOCKS = {"lockdemo": block_lockdemo, "lockdemo_list": block_lockdemo_list, "tools": block_tools, "gabarits": block_gabarits,
-          "gabarits_teaser": block_gabarits_teaser, "faq": block_faq}
+          "gabarits_teaser": block_gabarits_teaser, "faq": block_faq, "replay": block_replay, "mandate": block_mandate,
+          "trail": block_trail, "consignes": block_consignes, "session_verify": block_session_verify,
+          "replay_teaser": block_replay_teaser, "faq_demo": block_faq_demo,
+          "faq_demo_home": lambda lang: block_faq_demo(lang, {"est-ce-reel", "reel-invente", "verifier", "sans-demande",
+                                                              "la-nuit", "lu-la-note", "pas-un-hopital"}),
+          "faq_demo_install": lambda lang: block_faq_demo(lang, {"meme-agent", "combien-de-temps"}),
+          "video_home": lambda lang: block_video(lang, "a-quoi-ca-sert"),
+          "video_install": lambda lang: block_video(lang, "installation")}
 
 
 def strip_tags(text):
@@ -371,6 +582,8 @@ def render(page):
     scripts = '<script src="/assets/menu.js" defer></script>\n'
     if pid == "verify":
         scripts += '<script src="/assets/verify.js" defer></script>\n'
+    if pid == "demo":
+        scripts += '<script src="/assets/replay.js" defer></script>\n'
     if pid == "brief":
         scripts += '<script src="/assets/print.js" defer></script>\n'
     if pid == "tender":

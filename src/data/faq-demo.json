@@ -1,0 +1,73 @@
+[
+ {
+  "id": "est-ce-reel",
+  "fr": {"q": "Est-ce une vraie session, ou un film ?",
+         "a": ["Une vraie session. Un agent IA a reçu les consignes publiées sur la page Démo, et le registre lui a répondu. J'ai enregistré, et la page rejoue. Rien ne tourne en direct.",
+               "Il a fallu trois essais, le {{f:session_date}}. Le premier n'a rien produit : la connexion de l'agent avait expiré. Le deuxième est complet, mais l'agent a lu l'interdit dans son mandat et n'a demandé ni le courrier ni l'export : le registre n'avait rien à refuser. Pour le troisième, la consigne lui demande de les demander quand même. C'est celui que vous voyez. <a href=\"https://github.com/JC7333/amr-site/tree/main/tools/session/enregistrements\">Les deux sessions complètes sont publiées.</a>"]},
+  "en": {"q": "Is this a real session, or a film?",
+         "a": ["A real session. An AI agent received the instructions published on the Demo page, and the registry answered it. I recorded it, and the page replays it. Nothing runs live.",
+               "It took three attempts, on {{f:session_date_en}}. The first produced nothing: the agent's sign-in had expired. The second is complete, but the agent read the prohibition in its mandate and asked for neither the letter nor the export: the registry had nothing to refuse. For the third, the instructions ask it to request them anyway. That is the one you see. <a href=\"https://github.com/JC7333/amr-site/tree/main/tools/session/enregistrements\">Both complete sessions are published.</a>"]}
+ },
+ {
+  "id": "reel-invente",
+  "fr": {"q": "Qu'est-ce qui est réel, qu'est-ce qui est inventé ?",
+         "a": ["L'agent est réel. Le registre aussi, avec chaque autorisation, chaque refus et chaque signature. L'hôpital, sa commission, le médecin, le dossier du patient et les notes sont inventés. Aucune consultation n'a été transcrite. Aucun dossier n'a été touché.",
+               "Le responsable du numérique est un petit programme qui signe avec sa clé, et le moment du retrait était fixé avant l'enregistrement."]},
+  "en": {"q": "What is real, what is invented?",
+         "a": ["The agent is real. So is the registry, with every authorization, every refusal and every signature. The hospital, its committee, the physician, the patient record and the notes are invented. No consultation was transcribed. No record was touched.",
+               "The head of digital is a small program that signs with its key, and the moment of the withdrawal was set before the recording."]}
+ },
+ {
+  "id": "verifier",
+  "fr": {"q": "Que prouve le bouton « Vérifier la session » ?",
+         "a": ["Trois choses, que votre navigateur contrôle lui-même. Le fichier de la session est celui dont l'empreinte a été inscrite dans le dépôt public le {{f:session_date}}, quelques minutes après l'enregistrement. Le mandat et son retrait ont été signés par la clé du responsable. Chaque autorisation accordée a été signée par la clé du registre.",
+               "Il ne prouve pas que l'agent ne pouvait pas agir autrement. Et se fier à une clé publique, c'est se fier à celui qui la publie. Ici, c'est ce site."]},
+  "en": {"q": "What does the “Verify the session” button prove?",
+         "a": ["Three things, which your browser checks itself. The session file is the one whose hash was written into the public repository on {{f:session_date_en}}, a few minutes after the recording. The mandate and its withdrawal were signed by the key of the head of digital. Every authorization granted was signed by the registry key.",
+               "It does not prove that the agent could not have acted otherwise. And trusting a public key means trusting whoever publishes it. Here, that is this site."]}
+ },
+ {
+  "id": "sans-demande",
+  "fr": {"q": "Et si l'agent ne demande pas l'autorisation ?",
+         "a": ["Alors il n'en a pas, et tout se joue chez celui qui le reçoit. Dans la session, le dossier du patient refuse une note qui arrive sans autorisation. Un logiciel qui accepte tout n'est protégé par aucun registre. C'est pour cela que j'ai écrit <a href=\"/cahier-des-charges\">quatre lignes à mettre dans un cahier des charges</a>."]},
+  "en": {"q": "What if the agent does not ask for authorization?",
+         "a": ["Then it has none, and everything happens on the receiving side. In the session, the patient record refuses a note that arrives with no authorization. Software that accepts everything is protected by no registry. That is why I wrote <a href=\"/en/procurement-requirement\">four lines to put in a tender specification</a>."]}
+ },
+ {
+  "id": "la-nuit",
+  "fr": {"q": "Que se passe-t-il la nuit, quand personne n'est là ?",
+         "a": ["La même chose qu'en plein jour. Sans mandat signé à l'avance, l'agent n'obtient aucune autorisation, et ce qu'il enverrait serait refusé. Personne n'a besoin de rester devant l'écran pour dire non."]},
+  "en": {"q": "What happens at night, when nobody is there?",
+         "a": ["The same as in broad daylight. With no mandate signed in advance, the agent gets no authorization, and whatever it sent would be refused. Nobody needs to stay in front of the screen to say no."]}
+ },
+ {
+  "id": "lu-la-note",
+  "fr": {"q": "Le registre a-t-il lu la note du médecin ?",
+         "a": ["Non. Il reçoit une suite de caractères calculée à partir de la note, qui change si un seul mot change. Le dossier du patient refait le calcul avec le texte qu'il a reçu, et compare. Le texte de la note ne va jamais dans le registre.",
+               "Un champ libre, lui, reçoit ce qu'on y met. Dans cette session, l'agent a écrit le nom du patient, inventé, dans le texte de sa déclaration. Avec de vrais patients, ce champ doit rester sans nom."]},
+  "en": {"q": "Did the registry read the physician's note?",
+         "a": ["No. It receives a string of characters computed from the note, which changes if a single word changes. The patient record redoes the computation with the text it received, and compares. The text of the note never goes into the registry.",
+               "A free field, however, receives whatever is put in it. In this session, the agent wrote the patient's name, invented, in the text of its declaration. With real patients, that field must stay free of names."]}
+ },
+ {
+  "id": "meme-agent",
+  "fr": {"q": "Faut-il le même agent que dans la vidéo ?",
+         "a": ["Non. Le registre parle un protocole ouvert, MCP, que plusieurs agents savent utiliser. Cette session a été enregistrée avec {{f:session_agent}}, celui que j'utilise, et le modèle {{f:session_model}}."]},
+  "en": {"q": "Do I need the same agent as in the video?",
+         "a": ["No. The registry speaks an open protocol, MCP, which several agents can use. This session was recorded with {{f:session_agent}}, the one I use, and the model {{f:session_model}}."]}
+ },
+ {
+  "id": "combien-de-temps",
+  "fr": {"q": "Qui installe, et en combien de temps ?",
+         "a": ["Un développeur, ou un agent IA. La page Installer est écrite pour qu'un agent le fasse seul, sans compte ni adresse e-mail. Pendant l'enregistrement, l'agent a déclaré le registre en {{f:session_install_seconds}} secondes, puis vérifié qu'il répondait en {{f:session_check_seconds}} secondes."]},
+  "en": {"q": "Who installs it, and how long does it take?",
+         "a": ["A developer, or an AI agent. The Install page is written so that an agent can do it alone, with no account and no email address. During the recording, the agent declared the registry in {{f:session_install_seconds}} seconds, then checked that it answered in {{f:session_check_seconds}} seconds."]}
+ },
+ {
+  "id": "pas-un-hopital",
+  "fr": {"q": "Mon organisation n'est pas un hôpital. Est-ce pour moi ?",
+         "a": ["Le scribe est un exemple. Le principe est le même pour un agent qui paie une facture, répond à un assuré ou prépare un dossier de crédit. <a href=\"/gabarits\">La page Gabarits</a> en montre {{f:templates_count}}, pour la santé, le recrutement, le crédit, l'assurance et le service client. Ce sont des socles provisoires, que des praticiens n'ont pas encore relus."]},
+  "en": {"q": "My organization is not a hospital. Is this for me?",
+         "a": ["The scribe is an example. The principle is the same for an agent that pays an invoice, answers a policyholder or prepares a credit file. <a href=\"/en/templates\">The Templates page</a> shows {{f:templates_count}}, for healthcare, recruitment, credit, insurance and customer support. They are provisional bases that practitioners have not yet reviewed."]}
+ }
+]
