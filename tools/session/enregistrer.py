@@ -136,6 +136,18 @@ class Session:
                     except ValueError:
                         continue
                     session_id = lu.get("session_id") or session_id
+                    if self.agent == "claude" and lu.get("type") == "system" and lu.get("subtype") == "init":
+                        # Garde-fou (décision d'Audric du 29/11/2026 : aucun crédit API) : la session
+                        # s'arrête avant la première requête au modèle si elle n'est pas sur l'abonnement.
+                        source = lu.get("apiKeySource")
+                        self.noter(f"agent : connexion de la session {nom}", apiKeySource=source, modele=lu.get("model"))
+                        if source not in (None, "none"):
+                            proc.kill()
+                            await proc.wait()
+                            raise SystemExit(
+                                f"ARRÊT : Claude Code est connecté en facturation API ({source}), pas sur l'abonnement. "
+                                "Rien n'a été envoyé au modèle. Dans claude : /logout, puis /login et choisir l'abonnement Claude (Pro, Max)."
+                            )
                     if lu.get("type") == "assistant":
                         for bloc in lu.get("message", {}).get("content", []):
                             if bloc.get("type") == "tool_use":
