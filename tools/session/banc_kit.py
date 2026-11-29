@@ -34,13 +34,33 @@ def ecrire(fichiers: dict, chemin: Path, refaire_manifeste: bool) -> None:
 
 
 def retouche_reponse(f: dict) -> dict:
-    """Une réponse du registre retouchée à la main dans ce que l'agent a reçu."""
+    """Une réponse du registre retouchée à la main dans ce que l'agent a reçu (un caractère)."""
     nom = "agent/scribe-2.jsonl"
-    data = f[nom].decode("utf-8")
-    cible = '\\"denied\\": true'
-    if cible not in data:
-        cible = "denied"
-    return {**f, nom: data.replace(cible, cible.replace("true", "false") if "true" in cible else "accorde", 1).encode()}
+    lignes, appels, fait = [], {}, False
+    for ligne in f[nom].decode("utf-8").splitlines():
+        lu = json.loads(ligne)
+        for bloc in (lu.get("message") or {}).get("content") or []:
+            if not isinstance(bloc, dict):
+                continue
+            if bloc.get("type") == "tool_use":
+                appels[bloc["id"]] = bloc["name"]
+            if not fait and bloc.get("type") == "tool_result" and appels.get(bloc.get("tool_use_id"), "").startswith("mcp__registre__"):
+                contenu = bloc["content"]
+                texte = contenu if isinstance(contenu, str) else contenu[0]["text"]
+                try:  # Claude Code : {"result": "<texte du registre>"} ; on retouche le texte enveloppé
+                    enveloppe = json.loads(texte)
+                    assert isinstance(enveloppe, dict) and set(enveloppe) == {"result"}
+                    texte = json.dumps({"result": enveloppe["result"].replace(": ", ":  ", 1)})
+                except (ValueError, AssertionError):
+                    texte = texte.replace(": ", ":  ", 1)
+                if isinstance(contenu, str):
+                    bloc["content"] = texte
+                else:
+                    contenu[0]["text"] = texte
+                fait = True
+        lignes.append(json.dumps(lu, ensure_ascii=False))
+    assert fait, "aucune réponse du registre à retoucher"
+    return {**f, nom: ("\n".join(lignes) + "\n").encode("utf-8")}
 
 
 DEFAUTS = {
