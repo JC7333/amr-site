@@ -12,6 +12,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 SITE = Path(sys.argv[1]).resolve()
+# Version publiée lue dans facts.json (un chiffre, une source), jamais écrite ici.
+PYPI = json.loads((Path(__file__).resolve().parent.parent / "src" / "data" / "facts.json").read_text(encoding="utf-8"))["pypi_version"]
 
 
 def free_port():
@@ -85,8 +87,8 @@ def checks(root, shots=None):
                 page.locator(".hero .teaser li").count() == 5 and page.locator('.hero a[href="/demo"]').count() == 1
                 and page.locator(".hero .tries").count() == 0 and page.locator("#session").count() == 1)
             page.goto(base + "/installer", wait_until="networkidle")
-            res["V13 Installer : les cinq actions y sont, version 0.1.3"] = (
-                page.locator("#cinq-actions + p + .gate .try").count() == 5 and "version 0.1.3" in page.inner_text("main"))
+            res["V13 Installer : les cinq actions y sont, version publiée de facts.json"] = (
+                page.locator("#cinq-actions + p + .gate .try").count() == 5 and f"version {PYPI}" in page.inner_text("main"))
             # Sans JavaScript
             nojs = b.new_context(java_script_enabled=False).new_page()
             nojs.goto(base + "/demo")
