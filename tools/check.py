@@ -284,8 +284,9 @@ def check(files, fresh, demo_files, today=None):
             errors.append(f"{name} : langue du document absente")
         if not page.title.strip():
             errors.append(f"{name} : titre de page vide")
-        if not page.desc or not 50 <= len(page.desc) <= 175:
-            errors.append(f"{name} : description absente ou hors 50 à 175 caractères")
+        # 160 au plus : au-delà, Bing Webmaster Tools signale la page (constaté le 30/11/2026).
+        if not page.desc or not 50 <= len(page.desc) <= 160:
+            errors.append(f"{name} : description absente ou hors 50 à 160 caractères")
         if name != "404.html" and not page.canonical:
             errors.append(f"{name} : adresse canonique absente")
         for item in page.inline:
@@ -461,6 +462,8 @@ def selftest():
         ("commande d'installation sous le nom « amr »", "pas « amr »",
          lambda: (dict(files, **{"installer.html": files["installer.html"].replace(
              "claude mcp add mandatia", "claude mcp add amr")}), fresh, demo)),
+        ("description de l'accueil trop longue pour Bing (161 caractères)", "hors 50 à 160",
+         lambda: both(lambda h: re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + "x" * 161, h, count=1))),
         ("balise de propriété Google retirée de l'accueil", "Google Search Console",
          lambda: both(lambda h: h.replace('name="google-site-verification"', 'name="google-site"'))),
         ("formule de machine", "voix d'Audric", lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "N'hésitez pas à m'écrire."))),
