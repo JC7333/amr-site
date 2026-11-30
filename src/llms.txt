@@ -22,6 +22,7 @@ Give each side only its tools with AMR_TOOL_PROFILE: `principal` (grant, sign, s
 - [Verify a mandate](https://www.mandatia.eu/en/verify): a signed snapshot of a demonstration registry, checked in the browser
 - [mandatia in one page](https://www.mandatia.eu/en/brief): what it does and does not do
 - [For a tender specification](https://www.mandatia.eu/en/procurement-requirement): four lines a buyer can copy into a specification for an AI agent, naming no product
+- [Who says no to an AI agent?](https://www.mandatia.eu/en/who-says-no): six IETF drafts on mandates for AI agents (versions read on {{f:ietf_article_date_en}}), read by a physician with one question, who refuses the action in each text. In French: https://www.mandatia.eu/qui-dit-non
 - Demonstration data: https://www.mandatia.eu/assets/demo/registry-snapshot.jws (signed snapshot), https://www.mandatia.eu/assets/demo/registry-key.json (public key), https://www.mandatia.eu/assets/demo/lock-demo.json (real answers of the registry)
 
 ## Code and specifications

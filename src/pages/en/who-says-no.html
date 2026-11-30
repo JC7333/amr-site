@@ -1,0 +1,48 @@
+<header class="article-header">
+    <div class="article-eyebrow">IETF drafts</div>
+    <h1 class="article-title">Who says no to an AI agent?</h1>
+    <p class="article-subtitle">What I understood from six IETF drafts</p>
+  </header>
+
+  <div class="article-body">
+    <div>
+      <p class="lead">When I sign a prescription, the prescription is not what protects the patient. The pharmacist is, because he reads it before opening the drawer. Without him, my prescription is a piece of paper.</p>
+      <p>I am a physician in Aix-les-Bains, France. Since April, in the evenings after consultations, I have been building mandatia. mandatia is a registry where an AI agent can do nothing until a person or a body has authorized it in writing. Whoever receives the agent checks in seconds who authorized it, and within what limits.</p>
+      <p>Looking for who else was working on the same question, I ended up at the IETF, the body where the technical rules of the Internet are written. Six drafts were submitted there in 2026 about mandates for AI agents. None has been adopted by a working group. They are individual submissions, work in progress, and their authors may change them tomorrow.</p>
+      <p>I am neither an engineer nor a lawyer, and I do not read technical English without help. I read these texts with an AI assistant, then I checked every quotation in the original. If I misunderstood one of them, write to me. I will correct it.</p>
+      <p>My reading question was simple. In each text, who says no?</p>
+      <h2>Six texts, six answers</h2>
+      <p>Mohamad Khalil Yossif (version 00, 22 July 2026) proposes nothing, on purpose. He states the problem. A human signs limits at one moment, the agent acts later, and nothing ties the two together. He calls it "the gap between an authorized agent and an authorized action". Who says no? Nobody yet.</p>
+      <p>T. Sato (version 06, 7 September 2026) describes a token that ties an agent's authority to a named human and to one specific object. A sub-agent can never exceed the authority of the human at the root of the chain. In this text, an agent with no authorization record is "an agent without an owner". Who says no? A component placed in front of the object, which applies the rules and keeps the log.</p>
+      <p>L. K. Kroehl (version 03, 15 November 2026) proposes an envelope in three blocks. The mandate, the constraints, the validity period. Since version 02 the text adds conditions for each action, which turn it into "an envelope a relying party can enforce per transaction". Who says no? The system that receives the request.</p>
+      <p>Manja König (version 00, 16 October 2026) starts from the company. It publishes on its own website a small file listing its agents, what each may do and may not do. A public registry checks the file and signs its answer. The text also says what it does not do. Authorising one specific transaction belongs to other layers. Who says no? Whoever receives the agent, who "MUST enforce its own limits".</p>
+      <p>Claudiu Hulea (version 01, 1 November 2026) deals with the case where the agent acts for someone in another organisation. He adds a piece the others do not have. Evidence that the person granting the mandate had the right to grant it. Who says no? The receiver, again. "The RP decides by applying its own policy", RP meaning relying party.</p>
+      <p>Carlos Martínez García-Villarrubia (version 00, 28 October 2026) takes a narrow case, invoices between businesses. The business issues a short mandate to its agent. Who says no? A node named in the mandate, the one through which the business already signs its messages, which "checks and records every use of it".</p>
+      <h2>What I take from it</h2>
+      <p>All of them place a check between the agent and the action. Not in the same place. Three give it to the receiver, one to a node of the business, one to a component placed in front of the object. The sixth notes that the check is missing.</p>
+      <p>Two points stopped me.</p>
+      <p>The first. Who checks that the signer had the right to sign? Hulea makes it the heart of his text. Sato writes that the token does not establish it, and that the question is open for everyone. mandatia does not do it either, and I say so on the site.</p>
+      <p>The second. Health takes up a few words in these six texts. An example in one, a capability name in another. Their cases are quotes, bookings, invoices, payments. Nobody there talks about an agent that writes in a patient record.</p>
+      <h2>What it changes for a hospital</h2>
+      <p>Whichever text wins, the question to ask a vendor stays the same. What does your software do when the agent arrives without authorization? If it accepts everything, no mandate protects it, and no registry either. Mine included.</p>
+      <p>I wrote four lines to copy into a procurement requirement. They name no product. They are at <a href="/en/procurement-requirement">mandatia.eu/en/procurement-requirement</a></p>
+      <h2>Where mandatia stands</h2>
+      <p>It is neither a standard nor a draft. It is open-source software that runs on your own machine. The registry refuses the authorization when the action falls outside the mandate, and whoever receives the agent checks that authorization alone. It does not watch the agent, it makes nobody compliant with any text, and I do not claim to be compatible with any of these six drafts.</p>
+      <p>A real session, replayed, that your browser checks by itself, is at <a href="/en/demo">mandatia.eu/en/demo</a></p>
+
+{{block:ietf_sources}}
+
+      <div class="sep"></div>
+      <p>Audric Bugnard, physician in Aix-les-Bains, France</p>
+      <p>Versions read on 30 November 2026. All six texts are work in progress. I write in French and this text is a translation.</p>
+    </div>
+  </div>
+
+  <div class="cta-block">
+    
+    <p>mandatia's code and specification are public.</p>
+    <div class="cta-buttons">
+      <a href="https://github.com/JC7333/amr" target="_blank" rel="noopener" class="btn-primary"><span>See mandatia on GitHub →</span></a>
+      <a href="/" class="btn-secondary"><span>Back to mandatia.eu</span></a>
+    </div>
+  </div>

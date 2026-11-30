@@ -41,6 +41,8 @@ DECISIONS = ("mandat légal", "mandats légaux", "autorité légale", "art_1984"
              "mandat d'un agent", "en tirons son mandat", "into its mandate", "qui l'a mandaté")
 # Décision du 29/11/2026 : le nom public est « mandatia » ; « AMR » reste le nom interne (dépôt, code).
 # Pas de \b : « %20AMR » (objet d'un courriel) colle AMR à un chiffre et échappait au contrôle.
+# Articles écrits dans la voix d'Audric (pas des articles repris) : tirets et décisions contrôlés.
+VOICE_ARTICLES = ("qui-dit-non.html", "en/who-says-no.html")
 BRAND_OLD = re.compile(r"(?<![A-Za-z])AMR(?![A-Za-z_])")
 # La définition de « mandat » doit rester sur l'accueil, dans les deux langues.
 DEFINITION = {"index.html": ("def_mandat", "au sens du code civil"),
@@ -327,7 +329,7 @@ def check(files, fresh, demo_files, today=None):
         for phrase in VOICE:
             if phrase in low:
                 errors.append(f"{name} : formule interdite par la voix d'Audric (« {phrase} »)")
-        if shapes.get(name) != "article":
+        if shapes.get(name) != "article" or name in VOICE_ARTICLES:
             for mark in DASHES:
                 if mark in text:
                     errors.append(f"{name} : tiret long ou points de suspension typographiques ({mark!r})")
@@ -466,6 +468,12 @@ def selftest():
          lambda: both(lambda h: re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + "x" * 161, h, count=1))),
         ("balise de propriété Google retirée de l'accueil", "Google Search Console",
          lambda: both(lambda h: h.replace('name="google-site-verification"', 'name="google-site"'))),
+        ("tiret long dans l'article « Qui dit non »", "qui-dit-non.html : tiret long", lambda: (
+            dict(files, **{"qui-dit-non.html": files["qui-dit-non.html"].replace("Je corrige.", "Je corrige — vite.")}),
+            dict(fresh, **{"qui-dit-non.html": fresh["qui-dit-non.html"].replace("Je corrige.", "Je corrige — vite.")}), demo)),
+        ("retour de « legal mandate » dans l'article anglais", "en/who-says-no.html : formulation écartée", lambda: (
+            dict(files, **{"en/who-says-no.html": files["en/who-says-no.html"].replace("I will correct it.", "It is a legal mandate.")}),
+            dict(fresh, **{"en/who-says-no.html": fresh["en/who-says-no.html"].replace("I will correct it.", "It is a legal mandate.")}), demo)),
         ("formule de machine", "voix d'Audric", lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "N'hésitez pas à m'écrire."))),
         ("second titre principal", "titre(s) principal", lambda: both(lambda h: h.replace("<h2>Quatre temps", "<h1>Quatre temps").replace("dans cet ordre</h2>", "dans cet ordre</h1>"))),
         ("instantané falsifié (plafond 100 000 €)", "signature", forged),
