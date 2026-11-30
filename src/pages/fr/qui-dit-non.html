@@ -1,0 +1,48 @@
+<header class="article-header">
+    <div class="article-eyebrow">Brouillons de l'IETF</div>
+    <h1 class="article-title">Qui dit non à un agent IA ?</h1>
+    <p class="article-subtitle">Ce que j'ai compris de six brouillons de l'IETF</p>
+  </header>
+
+  <div class="article-body">
+    <div>
+      <p class="lead">Quand je signe une ordonnance, ce n'est pas elle qui protège le patient. C'est le pharmacien, parce qu'il la lit avant d'ouvrir le tiroir. Sans lui, mon ordonnance n'est qu'un papier.</p>
+      <p>Je suis médecin à Aix-les-Bains. Depuis avril, le soir après les consultations, je construis mandatia. mandatia est un registre où un agent IA ne peut rien faire tant qu'une personne ou un organe ne l'a pas autorisé par écrit. Celui qui reçoit l'agent vérifie en quelques secondes qui l'a autorisé, et dans quelles limites.</p>
+      <p>En cherchant qui travaillait sur la même question, je suis arrivé à l'IETF, l'organisme où s'écrivent les règles techniques d'Internet. Six brouillons y ont été déposés en 2026 sur le mandat des agents IA. Aucun n'est adopté par un groupe de travail. Ce sont des propositions individuelles, des travaux en cours, et leurs auteurs peuvent les changer demain.</p>
+      <p>Je ne suis ni ingénieur ni juriste, et je ne lis pas l'anglais technique sans aide. J'ai lu ces textes avec un assistant IA, puis j'ai vérifié chaque citation dans le texte d'origine. Si j'en ai mal compris un, écrivez-moi. Je corrige.</p>
+      <p>Ma question de lecture était simple. Dans chaque texte, qui dit non ?</p>
+      <h2>Six textes, six réponses</h2>
+      <p>Mohamad Khalil Yossif (version 00, 22 juillet 2026) ne propose rien, et c'est voulu. Il pose le problème. Un humain signe des limites à un moment, l'agent agit plus tard, et rien ne relie les deux. Il appelle cela « <span lang="en">the gap between an authorized agent and an authorized action</span> ». Qui dit non ? Personne encore.</p>
+      <p>T. Sato (version 06, 7 septembre 2026) décrit un jeton qui rattache l'autorité d'un agent à un humain nommé et à un objet précis. Un sous-agent ne peut jamais dépasser l'autorité de l'humain qui est à l'origine de la chaîne. Dans ce texte, un agent sans trace d'autorisation est « <span lang="en">an agent without an owner</span> ». Qui dit non ? Un composant placé devant l'objet, qui applique les règles et tient le journal.</p>
+      <p>L. K. Kroehl (version 03, 15 novembre 2026) propose une enveloppe en trois blocs. Le mandat, les contraintes, la durée de validité. Depuis la version 02, le texte y ajoute des conditions action par action, de quoi en faire « <span lang="en">an envelope a relying party can enforce per transaction</span> ». Qui dit non ? Le système qui reçoit la demande.</p>
+      <p>Manja König (version 00, 16 octobre 2026) part de l'entreprise. Celle-ci publie sur son propre site un petit fichier qui liste ses agents, ce que chacun peut faire et ne peut pas faire. Un registre public vérifie le fichier et signe sa réponse. Le texte dit aussi ce qu'il ne fait pas. Autoriser une transaction précise relève d'autres couches. Qui dit non ? Celui qui reçoit l'agent, qui « <span lang="en">MUST enforce its own limits</span> ».</p>
+      <p>Claudiu Hulea (version 01, 1er novembre 2026) traite le cas où l'agent agit pour quelqu'un d'une autre organisation. Il ajoute une pièce que les autres n'ont pas. La preuve que la personne qui donne le mandat avait elle-même le droit de le donner. Qui dit non ? Celui qui reçoit, encore. « <span lang="en">The RP decides by applying its own policy</span> », RP voulant dire relying party, la partie qui reçoit.</p>
+      <p>Carlos Martínez García-Villarrubia (version 00, 28 octobre 2026) prend un cas étroit, les factures entre entreprises. L'entreprise délivre un mandat court à son agent. Qui dit non ? Un nœud nommé dans le mandat, celui par lequel l'entreprise signe déjà ses messages, qui « <span lang="en">checks and records every use of it</span> ».</p>
+      <h2>Ce que j'en retiens</h2>
+      <p>Tous placent un contrôle entre l'agent et l'action. Pas au même endroit. Trois le confient à celui qui reçoit, un à un nœud de l'entreprise, un à un composant placé devant l'objet. Le sixième constate que le contrôle manque.</p>
+      <p>Deux points m'ont arrêté.</p>
+      <p>Le premier. Qui vérifie que le signataire avait le droit de signer ? Hulea en fait le cœur de son texte. Sato écrit que ce jeton ne l'établit pas, et que la question reste ouverte pour tout le monde. mandatia ne le fait pas non plus, et je l'écris sur le site.</p>
+      <p>Le second. La santé tient en quelques mots dans ces six textes. Un exemple chez l'un, un nom de capacité chez l'autre. Leurs cas sont les devis, les réservations, les factures, les paiements. Personne n'y parle d'un agent qui écrit dans un dossier de patient.</p>
+      <h2>Ce que cela change pour un établissement</h2>
+      <p>Quel que soit le texte qui l'emportera, la question à poser à un éditeur reste la même. Que fait votre logiciel quand l'agent arrive sans autorisation ? S'il accepte tout, aucun mandat ne le protège, et aucun registre non plus. Le mien compris.</p>
+      <p>J'ai écrit quatre lignes à copier dans un cahier des charges. Elles ne nomment aucun produit. Elles sont sur <a href="/cahier-des-charges">mandatia.eu/cahier-des-charges</a></p>
+      <h2>Où se place mandatia</h2>
+      <p>Ce n'est ni une norme ni un brouillon. C'est un logiciel open source qui tourne chez vous. Le registre refuse l'autorisation quand l'action sort du mandat, et celui qui reçoit l'agent vérifie cette autorisation lui-même. Il ne surveille pas l'agent, il ne rend personne conforme à un texte, et je ne prétends être compatible avec aucun de ces six brouillons.</p>
+      <p>Une vraie session, rejouée, que votre navigateur vérifie lui-même, est sur <a href="/demo">mandatia.eu/demo</a></p>
+
+{{block:ietf_sources}}
+
+      <div class="sep"></div>
+      <p>Audric Bugnard, médecin à Aix-les-Bains</p>
+      <p>Versions lues le 30 novembre 2026. Les six textes sont des travaux en cours.</p>
+    </div>
+  </div>
+
+  <div class="cta-block">
+    <p>Le code et la spécification de mandatia sont publics.</p>
+    
+    <div class="cta-buttons">
+      <a href="https://github.com/JC7333/amr" target="_blank" rel="noopener" class="btn-primary"><span>Voir mandatia sur GitHub →</span></a>
+      <a href="/" class="btn-secondary"><span>Retour à mandatia.eu</span></a>
+    </div>
+  </div>

@@ -31,6 +31,7 @@ FACTS = load("src/data/facts.json")
 TOOLS = load("src/data/tools.json")
 GABARITS = load("src/data/gabarits.json")
 FAQ = load("src/data/faq.json")
+IETF = load("src/data/ietf-brouillons.json")["brouillons"]  # article « Qui dit non à un agent IA ? »
 DEMO = load("assets/demo/lock-demo.json")
 FACTS["tools_count"] = sum(len(g["tools"]) for g in TOOLS)
 FACTS["templates_count"] = len(GABARITS)
@@ -114,6 +115,12 @@ PAGES = [
     ("eulaw", "en", "en/agentic-ai-eu-law.html", "en/agentic-ai-eu-law.html", "", "article",
      "Agentic AI in EU law | mandatia",
      "Since summer 2026, the AI Act names agentic AI. The text, quoted word for word, and what it does not say."),
+    ("ietf", "fr", "qui-dit-non.html", "fr/qui-dit-non.html", "", "article",
+     "Qui dit non à un agent IA ? | mandatia",
+     "Six brouillons de l'IETF sur le mandat des agents IA, lus par un médecin avec une seule question. Dans chaque texte, qui dit non à l'agent ?"),
+    ("ietf", "en", "en/who-says-no.html", "en/who-says-no.html", "", "article",
+     "Who says no to an AI agent? | mandatia",
+     "Six IETF drafts on mandates for AI agents, read by a physician with one question in mind. In each text, who says no to the agent?"),
     ("legal", "fr", "mentions-legales.html", "fr/mentions-legales.html", "", "article",
      "Mentions légales | mandatia", "Éditeur, hébergeur, licence et données personnelles du site mandatia.eu."),
     ("legal", "en", "en/legal-notice.html", "en/legal-notice.html", "", "article",
@@ -150,7 +157,8 @@ T = {
                             (url("why", "fr"), "Pourquoi autoriser avant"),
                             (url("compliance", "fr"), "Pour les responsables conformité"),
                             (url("tender", "fr"), "Pour un cahier des charges"),
-                            (url("eulaw", "fr"), "L'IA agentique dans le droit de l'Union")]),
+                            (url("eulaw", "fr"), "L'IA agentique dans le droit de l'Union"),
+                            (url("ietf", "fr"), "Qui dit non à un agent IA ?")]),
             ("Utiliser", [(url("demo", "fr"), "Une session rejouée"), (url("verify", "fr"), "Vérifier un mandat"), (url("templates", "fr"), "Gabarits"),
                           (url("install", "fr"), "Installer"), (url("install", "fr") + "#outils", "Les {tools_count} outils"),
                           (REPO, "Code sur GitHub"), ("https://pypi.org/project/mandatia/", "Paquet sur PyPI")]),
@@ -173,6 +181,7 @@ T = {
             ("Understand", [("/en/#how", "How it works"), ("/en/#questions", "Questions"),
                             (url("brief", "en"), "mandatia in one page"),
                             (url("eulaw", "en"), "Agentic AI in EU law"),
+                            (url("ietf", "en"), "Who says no to an AI agent?"),
                             (url("why", "fr"), "Why authorize before (in French)"),
                             (url("compliance", "fr"), "For compliance officers (in French)"),
                             (url("tender", "en"), "For a tender specification")]),
@@ -489,6 +498,14 @@ def block_video(lang, key):
             f'<figcaption>{title_fr if fr else title_en}. {note}</figcaption></figure>')
 
 
+def block_ietf_sources(lang):
+    """Les six brouillons lus pour l'article, avec leur adresse au Datatracker (src/data/ietf-brouillons.json)."""
+    head = "Les six brouillons" if lang == "fr" else "The six drafts"
+    items = "".join(f'<li><a href="{d["url"]}" target="_blank" rel="noopener">{esc(d["auteur"])}, {d["nom"]}, version {d["version"]}</a></li>'
+                    for d in IETF)
+    return f"      <h2>{head}</h2>\n      <ul>{items}</ul>"
+
+
 def datetime_iso(text):
     from datetime import datetime
     return datetime.fromisoformat(text)
@@ -502,7 +519,8 @@ BLOCKS = {"lockdemo": block_lockdemo, "lockdemo_list": block_lockdemo_list, "too
                                                               "la-nuit", "lu-la-note", "pas-un-hopital"}),
           "faq_demo_install": lambda lang: block_faq_demo(lang, {"meme-agent", "combien-de-temps"}),
           "video_home": lambda lang: block_video(lang, "a-quoi-ca-sert"),
-          "video_install": lambda lang: block_video(lang, "installation")}
+          "video_install": lambda lang: block_video(lang, "installation"),
+          "ietf_sources": block_ietf_sources}
 
 
 def strip_tags(text):
@@ -510,6 +528,19 @@ def strip_tags(text):
 
 
 def jsonld(pid, lang):
+    if pid == "ietf":
+        title, desc = next((p[6], p[7]) for p in PAGES if p[0] == pid and p[1] == lang)
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": title.split(" | ")[0],
+               "description": desc, "inLanguage": lang, "url": SITE + url(pid, lang),
+               "datePublished": FACTS["ietf_article_date_iso"],
+               "author": {"@type": "Person", "name": "Audric Bugnard", "jobTitle": "médecin" if lang == "fr" else "physician",
+                          "url": SITE + url("home", lang)},
+               "about": {"@type": "SoftwareApplication", "name": "mandatia", "url": SITE + url("home", lang)},
+               "citation": [{"@type": "CreativeWork", "name": f'{d["nom"]}-{d["version"]}', "url": d["url"],
+                             "author": {"@type": "Person", "name": d["auteur"]}} for d in IETF]}
+        if lang == "en":
+            art["translationOfWork"] = {"@type": "Article", "url": SITE + url(pid, "fr")}
+        return f'<script type="application/ld+json">{json.dumps(art, ensure_ascii=False)}</script>\n'
     if pid != "home":
         return ""
     app = {

@@ -1,0 +1,47 @@
+{
+ "_lire": "Les six brouillons de l'IETF lus pour l'article « Qui dit non à un agent IA ? » (qui-dit-non.html, en/who-says-no.html) : liste des sources de l'article et citations de sa fiche structurée. Version et date sont celles imprimées sur chaque brouillon, dernière version au Datatracker le 30/11/2026, toutes « Individual Submissions ». Si un brouillon change de version, relire l'article avant de changer cette liste.",
+ "brouillons": [
+  {
+   "auteur": "Mohamad Khalil Yossif",
+   "nom": "draft-yossif-agent-mandate-problem",
+   "version": "00",
+   "date": "2026-07-22",
+   "url": "https://datatracker.ietf.org/doc/draft-yossif-agent-mandate-problem/00/"
+  },
+  {
+   "auteur": "T. Sato",
+   "nom": "draft-sato-soos-mjwt",
+   "version": "06",
+   "date": "2026-09-07",
+   "url": "https://datatracker.ietf.org/doc/draft-sato-soos-mjwt/06/"
+  },
+  {
+   "auteur": "L. K. Kroehl",
+   "nom": "draft-kroehl-agentic-trust-aae",
+   "version": "03",
+   "date": "2026-11-15",
+   "url": "https://datatracker.ietf.org/doc/draft-kroehl-agentic-trust-aae/03/"
+  },
+  {
+   "auteur": "Manja König",
+   "nom": "draft-koenig-idmandat-credential",
+   "version": "00",
+   "date": "2026-10-16",
+   "url": "https://datatracker.ietf.org/doc/draft-koenig-idmandat-credential/00/"
+  },
+  {
+   "auteur": "Claudiu Hulea",
+   "nom": "draft-hulea-wimse-agent-mandate",
+   "version": "01",
+   "date": "2026-11-01",
+   "url": "https://datatracker.ietf.org/doc/draft-hulea-wimse-agent-mandate/01/"
+  },
+  {
+   "auteur": "Carlos Martínez García-Villarrubia",
+   "nom": "draft-martinez-itp-agent-mandates",
+   "version": "00",
+   "date": "2026-10-28",
+   "url": "https://datatracker.ietf.org/doc/draft-martinez-itp-agent-mandates/00/"
+  }
+ ]
+}
