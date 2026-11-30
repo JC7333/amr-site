@@ -578,6 +578,9 @@ def render(page):
         + "".join('<li><a href="' + h + '">' + fill_label(label) + "</a></li>" for h, label in links)
         + "</ul></div>" for head, links in t["cols"])
     robots = '<meta name="robots" content="noindex">\n' if pid == "notfound" else ""
+    # Preuve de propriété pour Google Search Console (page d'accueil seulement ; jeton public).
+    if pid == "home":
+        robots += f'<meta name="google-site-verification" content="{FACTS["google_site_verification"]}">\n'
     canonical = "" if pid == "notfound" else f'<link rel="canonical" href="{SITE}{here}">\n'
     scripts = '<script src="/assets/menu.js" defer></script>\n'
     if pid == "verify":

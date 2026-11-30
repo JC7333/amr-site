@@ -344,6 +344,11 @@ def check(files, fresh, demo_files, today=None):
         if content and "claude mcp add amr" in content:
             errors.append(f"{name} : le client doit déclarer le serveur sous « mandatia », pas « amr » "
                           "(c'est le nom que l'utilisateur voit dans ses outils)")
+    tag = f'<meta name="google-site-verification" content="{build.FACTS["google_site_verification"]}">'
+    for name in ("index.html", "en/index.html"):
+        if tag not in files.get(name, ""):
+            errors.append(f"{name} : balise de propriété Google Search Console absente "
+                          "(sans elle, Google retire la propriété du site)")
     css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
     if re.search(r"@import|url\(\s*[\"']?(https?:)?//", css):
         errors.append("assets/site.css : ressource chargée hors du site")
@@ -456,6 +461,8 @@ def selftest():
         ("commande d'installation sous le nom « amr »", "pas « amr »",
          lambda: (dict(files, **{"installer.html": files["installer.html"].replace(
              "claude mcp add mandatia", "claude mcp add amr")}), fresh, demo)),
+        ("balise de propriété Google retirée de l'accueil", "Google Search Console",
+         lambda: both(lambda h: h.replace('name="google-site-verification"', 'name="google-site"'))),
         ("formule de machine", "voix d'Audric", lambda: both(lambda h: h.replace("mandatia est ce mécanisme.", "N'hésitez pas à m'écrire."))),
         ("second titre principal", "titre(s) principal", lambda: both(lambda h: h.replace("<h2>Quatre temps", "<h1>Quatre temps").replace("dans cet ordre</h2>", "dans cet ordre</h1>"))),
         ("instantané falsifié (plafond 100 000 €)", "signature", forged),
