@@ -343,7 +343,7 @@ def event(s, lang):
     raw_label = ("Ce qu'il a écrit, mot pour mot" if fr else "What it wrote, word for word") if words else \
         ("Réponse brute" if fr else "Raw answer")
     body = f'<blockquote class="words">{esc(s["raw"])}</blockquote>' if words else f"<pre>{esc(s['raw'])}</pre>"
-    return (f'<li class="ev ev-{kind}" id="{s["id"]}" data-case="{s['case']}">{ICON[kind]}'
+    return (f'<li class="ev ev-{kind}" id="{s["id"]}" data-case="{s["case"]}">{ICON[kind]}'
             f'<div><p class="ev-head"><span class="ev-t">{s["t"]}</span> <span class="ev-who">{WHO[lang][s["who"]]}</span></p>'
             f'<p class="ev-what">{esc(s[lang])}</p>'
             f'<details{" open" if words else ""}><summary>{raw_label}</summary>{body}</details></div></li>')
