@@ -1,0 +1,30 @@
+name: IndexNow
+
+# Après chaque déploiement de production réussi (Vercel le signale à GitHub), signale aux
+# moteurs qui partagent IndexNow (dont Bing, l'index où cherche ChatGPT) les pages qui
+# viennent de changer. Aucun secret : la clé est publique par construction, c'est le
+# fichier <clé>.txt servi à la racine du site. Rien n'est envoyé si aucune page n'a changé.
+on: deployment_status
+
+permissions:
+  contents: read
+
+jobs:
+  signaler:
+    name: Signaler les pages changées
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Le calcul des adresses voit chaque cas
+        run: python tools/indexnow.py --selftest
+      - name: Envoyer
+        run: python tools/indexnow.py HEAD~1 HEAD --send
