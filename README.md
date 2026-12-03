@@ -31,6 +31,10 @@ Aucune dépendance : Python 3.9 ou plus récent suffit, sous Windows aussi.
 | les deux vidéos et leurs sous-titres | `tools/film/scenes.json`, puis `python tools/make_videos.py` (Playwright et ffmpeg, pour ce script seulement) |
 | les images d'aperçu des liens | `tools/og/`, à capturer en 1200 x 630 vers `assets/og-fr.jpg` et `assets/og-en.jpg` |
 
+## Fusion automatique
+
+Une demande de fusion de l'Atelier (branche `atelier/` ou `fix/`, pas en brouillon) entre seule dans `main` quand les contrôles du site sont verts, sans conflit, et qu'elle ne touche aucun chemin réservé au clic d'Audric : `.github/`, `vercel.json`, `LICENSE`, `NOTICE`, `CLAUDE.md`, les pages de droit, les mentions légales, les articles repris, les clés, `tools/check.py`, `tools/indexnow.py`, `.gitignore`. Un brouillon n'est jamais fusionné seul : un texte nouveau part en brouillon et attend sa lecture. Les règles sont dans `.github/scripts/fusion-auto.sh` ; `bash .github/scripts/test-fusion-auto.sh` les rejoue sans réseau. L'étiquette `ne-pas-fusionner` arrête une demande.
+
 ## Ce que le site tient, et que les contrôles vérifient
 
 - Aucune ressource chez un tiers, aucun cookie, aucun style ni script en ligne (politique de sécurité dans `vercel.json`).

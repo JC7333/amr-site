@@ -24,3 +24,5 @@ jobs:
         run: python tools/check.py
       - name: Les contrôles voient chaque défaut réintroduit
         run: python tools/check.py --selftest
+      - name: La fusion automatique voit chaque cas
+        run: bash .github/scripts/test-fusion-auto.sh
