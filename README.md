@@ -33,7 +33,7 @@ Aucune dépendance : Python 3.9 ou plus récent suffit, sous Windows aussi.
 
 ## Fusion automatique
 
-Une demande de fusion de l'Atelier (branche `atelier/` ou `fix/`, pas en brouillon) entre seule dans `main` quand les contrôles du site sont verts, sans conflit, et qu'elle ne touche aucun chemin réservé au clic d'Audric : `.github/`, `vercel.json`, `LICENSE`, `NOTICE`, `CLAUDE.md`, les pages de droit, les mentions légales, les articles repris, les clés, `tools/check.py`, `tools/indexnow.py`, `.gitignore`. Un brouillon n'est jamais fusionné seul : un texte nouveau part en brouillon et attend sa lecture. Les règles sont dans `.github/scripts/fusion-auto.sh` ; `bash .github/scripts/test-fusion-auto.sh` les rejoue sans réseau. L'étiquette `ne-pas-fusionner` arrête une demande.
+Une demande de fusion de l'Atelier (branche `atelier/` ou `fix/`, pas en brouillon) entre seule dans `main` quand les contrôles du site sont verts, sans conflit, et qu'elle ne touche aucun chemin réservé au clic d'Audric : `.github/`, `vercel.json`, `LICENSE`, `NOTICE`, `CLAUDE.md`, les pages de droit, les mentions légales, les articles repris, les clés, tout `tools/` (les contrôles eux-mêmes), `.gitignore`, `.vercelignore`, `middleware.*`, `api/`, `package.json`. La branche doit contenir le `main` du moment : après une fusion, les autres demandes se mettent à jour avant d'entrer. Un brouillon n'est jamais fusionné seul : un texte nouveau part en brouillon et attend sa lecture. Les règles sont dans `.github/scripts/fusion-auto.sh` ; `bash .github/scripts/test-fusion-auto.sh` les rejoue sans réseau. L'étiquette `ne-pas-fusionner` arrête une demande.
 
 ## Ce que le site tient, et que les contrôles vérifient
 

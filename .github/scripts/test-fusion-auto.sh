@@ -23,10 +23,12 @@ while (( $# )); do
   esac
 done
 chemin="${url%%\?*}"
+if [[ -n "${FAUX_PANNE:-}" && "$chemin" == *"$FAUX_PANNE" ]]; then echo "panne simulée" >&2; exit 1; fi
 case "$chemin" in
   repos/*/pulls) f="$FAUX_GH/pulls.json" ;;
   repos/*/pulls/*/files) n="${chemin%/files}"; f="$FAUX_GH/files-${n##*/}.json" ;;
   repos/*/pulls/*) f="$FAUX_GH/pr-${chemin##*/}.json" ;;
+  repos/*/compare/*) f="$FAUX_GH/compare.json" ;;
   repos/*/commits/*/check-runs) s="${chemin%/check-runs}"; f="$FAUX_GH/checks-${s##*/}.json" ;;
   *) echo "adresse inattendue : $url" >&2; exit 3 ;;
 esac
@@ -52,13 +54,15 @@ cas() { # libellé attendu(fusion|attente) + variables : BRANCHE DEPOT BROUILLON
        head:{ref:$b,sha:"abc",repo:{full_name:$r}},
        labels:([$e|split(",")[]|select(.!="")|{name:.}])}' > "$d/pr-7.json"
   jq -n --argjson c "${CONTROLES:-$VERT}" '{check_runs:$c}' > "$d/checks-abc.json"
+  jq -n --argjson r "${RETARD:-0}" '{behind_by:$r}' > "$d/compare.json"
   jq -Rn --arg anciens "$anciens" '[inputs|select(.!="")|{filename:.}] as $f
      | ($anciens|split("\n")|map(select(.!=""))) as $a
      | [range(0;$f|length) as $i | $f[$i] + (if $a[$i] then {previous_filename:$a[$i]} else {} end)]' \
      <<<"$fichiers" > "$d/files-7.json"
   local sortie obtenu
-  sortie=$(FAUX_GH="$d" PATH="$TMP/bin:$PATH" REPO="JC7333/amr-site" bash "$SCRIPT" 2>&1) || { echo "ÉCHEC $libelle : le script a échoué : $sortie"; echecs=$((echecs+1)); return; }
-  if [[ -s "$d/fusions" ]]; then obtenu=fusion; else obtenu=attente; fi
+  local code=0
+  sortie=$(FAUX_GH="$d" PATH="$TMP/bin:$PATH" REPO="JC7333/amr-site" bash "$SCRIPT" 2>&1) || code=$?
+  if [[ -s "$d/fusions" ]]; then obtenu=fusion; elif (( code != 0 )); then obtenu=arret; else obtenu=attente; fi
   if [[ "$obtenu" == "$attendu" ]]; then echo "ok    $libelle"; else echo "ÉCHEC $libelle : attendu $attendu, obtenu $obtenu ($sortie)"; echecs=$((echecs+1)); fi
 }
 
@@ -78,11 +82,16 @@ CONTROLES="[]" cas "aucun contrôle : attend" attente
 FUSIONNABLE=false cas "conflit avec main : attend" attente
 FUSIONNABLE=null cas "état pas encore calculé : attend" attente
 NB=3 cas "liste de fichiers incomplète : attend" attente
+FAUX_PANNE=/files cas "liste des fichiers illisible : arrêt sans fusion" arret
+FAUX_PANNE=/compare/main...abc cas "comparaison avec main illisible : arrêt sans fusion" arret
+RETARD=1 cas "branche en retard sur main : attend" attente
 for chemin in .github/workflows/site.yml .GitHub/scripts/x.sh vercel.json LICENSE NOTICE CLAUDE.md \
     src/pages/fr/mentions-legales.html mentions-legales.html en/legal-notice.html \
     src/pages/fr/ia-agentique-droit-union.html en/agentic-ai-eu-law.html \
     pourquoi-autorisation-prospective.html src/pages/fr/pour-compliance-officers.html \
-    assets/demo/demo.pem assets/demo/cle.key tools/signing_demo.py tools/check.py tools/indexnow.py .gitignore; do
+    assets/demo/demo.pem assets/demo/cle.key tools/signing_demo.py tools/check.py tools/indexnow.py \
+    tools/build.py tools/zipfile.py tools/make_session_replay.py .gitignore .vercelignore \
+    middleware.js api/x.js package.json 3f111576e7cf259743b4ec09e36af7b3.txt; do
   FICHIERS="src/data/facts.json
 $chemin" cas "chemin réservé $chemin : attend" attente
 done

@@ -11,10 +11,16 @@
 #   5. aucun chemin réservé au clic d'Audric (CLAUDE.md, règle 9) : .github/, vercel.json,
 #      LICENSE, NOTICE, CLAUDE.md, les pages de droit et les mentions légales (sources et pages
 #      générées), les articles repris, les clés (*.pem, *.key, tout chemin contenant
-#      « signing »), et les fichiers qui jugent ou publient (tools/check.py, tools/indexnow.py,
-#      .gitignore), pour qu'une demande ne puisse pas affaiblir le contrôle qui la juge ;
-#      la comparaison ignore la casse et regarde aussi l'ancien nom d'un fichier renommé ;
-#   6. aucun conflit avec main.
+#      « signing », le fichier de clé IndexNow), tout tools/ (les contrôles importent
+#      build.py et d'autres scripts de tools/ : une demande ne doit pas pouvoir changer ce
+#      qui la juge), .gitignore, et ce que Vercel lirait en plus des pages (.vercelignore,
+#      middleware.*, api/, package.json) ; la comparaison ignore la casse et regarde aussi
+#      l'ancien nom d'un fichier renommé ;
+#   6. la branche contient le main actuel (behind_by = 0) : les contrôles ont jugé ce qui
+#      sera fusionné, pas un main plus ancien ; après une fusion, les autres demandes
+#      attendent d'être mises à jour ;
+#   7. aucun conflit avec main.
+# Une erreur de l'API arrête le passage (set -e) : rien n'est fusionné sur une lecture ratée.
 # La fusion est attachée au commit contrôlé (--match-head-commit) : un commit poussé entre-temps
 # n'est pas fusionné, il attend ses propres contrôles. Le script lancé est toujours celui de main.
 # DRY_RUN=1 : affiche les décisions, ne change rien.
@@ -22,7 +28,7 @@ set -euo pipefail
 REPO="${REPO:?REPO manquant}"
 DRY_RUN="${DRY_RUN:-0}"
 CONTROLE="Pages à jour et contrôles"
-RESERVES='(^\.github/|^vercel\.json$|^LICENSE$|^NOTICE$|^CLAUDE\.md$|mentions-legales|legal-notice|ia-agentique-droit-union|agentic-ai-eu-law|pourquoi-autorisation-prospective|pour-compliance-officers|signing|\.pem$|\.key$|^tools/check\.py$|^tools/indexnow\.py$|(^|/)\.gitignore$)'
+RESERVES='(^\.github/|^vercel\.json$|^\.vercelignore$|^middleware\.|^api/|^package\.json$|^LICENSE$|^NOTICE$|^CLAUDE\.md$|mentions-legales|legal-notice|ia-agentique-droit-union|agentic-ai-eu-law|pourquoi-autorisation-prospective|pour-compliance-officers|signing|\.pem$|\.key$|^[0-9a-f]{32}\.txt$|^tools/|(^|/)\.gitignore$)'
 fusionnees=0
 
 numeros=$(gh api --paginate "repos/$REPO/pulls?state=open&base=main&per_page=100" --jq '.[].number')
@@ -52,11 +58,14 @@ for n in $numeros; do
   if (( total == 0 || site == 0 )); then attend "« $CONTROLE » absent ou pas vert"; continue; fi
 
   nb=$(jq -r '.changed_files' <<<"$pr")
-  fichiers=$(gh api --paginate "repos/$REPO/pulls/$n/files?per_page=100" --jq '.[].filename')
+  # Un seul appel pour les noms et les anciens noms : s'il échoue, set -e arrête tout.
+  liste=$(gh api --paginate "repos/$REPO/pulls/$n/files?per_page=100" --jq '.[] | "N \(.filename)", (.previous_filename // empty | "A \(.)")')
+  fichiers=$(sed -n 's/^N //p' <<<"$liste")
   if [[ "$(grep -c . <<<"$fichiers" || true)" != "$nb" ]]; then attend "liste des fichiers incomplète ($nb changés)"; continue; fi
-  reserves=$( { echo "$fichiers"; gh api --paginate "repos/$REPO/pulls/$n/files?per_page=100" --jq '.[].previous_filename // empty'; } \
-    | grep -iE "$RESERVES" || true)
+  reserves=$(sed 's/^[NA] //' <<<"$liste" | grep -iE "$RESERVES" || true)
   if [[ -n "$reserves" ]]; then attend "chemin(s) réservé(s) : $(tr '\n' ' ' <<<"$reserves")(clic d'Audric)"; continue; fi
+  retard=$(gh api "repos/$REPO/compare/main...$sha" --jq '.behind_by')
+  if [[ "$retard" != "0" ]]; then attend "branche en retard sur main ($retard commit(s)) : la mettre à jour"; continue; fi
   if [[ "$fusionnable" != "true" ]]; then attend "conflit ou état pas encore calculé (mergeable=$fusionnable)"; continue; fi
 
   if [[ "$DRY_RUN" == "1" ]]; then echo "#$n SERAIT FUSIONNÉE ($titre)"; continue; fi
