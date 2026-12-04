@@ -1,0 +1,42 @@
+name: Fusion automatique
+
+# Décision d'Audric du 03/12/2026 (carte W-fusion-automatique-site) : les demandes prêtes de
+# l'Atelier sur le site entrent sans clic quand les contrôles du site sont verts. Les conditions
+# sont dans .github/scripts/fusion-auto.sh (brouillon jamais fusionné, branche atelier/ ou fix/,
+# contrôles verts, branche à jour avec main, aucun chemin réservé, aucun conflit). Le script
+# lancé est toujours celui de main, et tools/ (les contrôles) est réservé au clic d'Audric.
+
+on:
+  workflow_run:
+    workflows: ["Site"]
+    types: [completed]
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  # Lire les contrôles du commit demande checks: read (sinon 403 « Resource not accessible
+  # by integration », constaté sur le dépôt du code).
+  checks: read
+
+concurrency:
+  group: fusion-auto
+  cancel-in-progress: false
+
+jobs:
+  fusion:
+    name: Fusionner les demandes prêtes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fusionner les demandes prêtes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: bash .github/scripts/fusion-auto.sh
