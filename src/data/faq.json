@@ -17,6 +17,25 @@
   }
  },
  {
+  "id": "q-outil",
+  "fr": {
+   "q": "On ajoute un outil à l'agent : faut-il signer à nouveau ?",
+   "a": [
+    "Pas toujours. Le mandat liste des types d'action, pas des outils. Un outil nouveau qui fait une action déjà écrite dans le mandat passe sans nouvelle signature.",
+    "Une action nouvelle, elle, est refusée tant qu'un mandat signé ne la contient pas. Un mandat ne se modifie pas. On le retire et on en signe un autre.",
+    "Un mandat écrit large, avec un motif comme <code>note.*</code>, couvre aussi l'outil nouveau, sauf ce qui est interdit : l'interdit l'emporte toujours. Un mandat en texte libre ne permet pas ce tri."
+   ]
+  },
+  "en": {
+   "q": "We add a tool to the agent: does the mandate need signing again?",
+   "a": [
+    "Not always. The mandate lists action types, not tools. A new tool that performs an action already written in the mandate goes through without a new signature.",
+    "A new action is refused until a signed mandate contains it. A mandate is never edited. You revoke it and sign another one.",
+    "A mandate written broadly, with a pattern such as <code>note.*</code>, also covers the new tool, except what is forbidden: forbidden actions always win. A free-text mandate cannot make this distinction."
+   ]
+  }
+ },
+ {
   "id": "q-personne",
   "fr": {
    "q": "Un agent IA peut-il vraiment recevoir un mandat ?",
@@ -51,6 +70,23 @@
     "Three levels, chosen by whoever runs the registry.",
     "A key registered by the principal. The registry then refuses any mandate and any revocation that key did not sign, but it does not check who holds it. A key published on the organization's domain, which proves the organization controlled that domain on that day. Or a PDF of the mandate signed with a certificate: the registry checks the signature against the trust authorities you chose, and reports the name and organization the certificate declares.",
     "Without a signature, the registry says so. And it never checks that the signer has the power to bind their organization."
+   ]
+  }
+ },
+ {
+  "id": "q-qui-signe",
+  "fr": {
+   "q": "Qui doit signer le mandat ?",
+   "a": [
+    "Celui qui répondrait de l'erreur si une personne avait fait le geste à la place de l'agent. Le plus souvent, le responsable du service ou du processus que l'agent touche. Pas l'équipe technique. Elle vérifie ensuite que rien ne sort du mandat.",
+    "C'est une règle de pratique, pas une règle de droit. Et le registre ne vérifie pas que le signataire a le pouvoir d'engager son organisation."
+   ]
+  },
+  "en": {
+   "q": "Who should sign the mandate?",
+   "a": [
+    "The person who would answer for the mistake if a human had made the move instead of the agent. Most often, the head of the department or process the agent touches. Not the technical team. It then checks that nothing goes beyond the mandate.",
+    "This is a rule of practice, not a rule of law. And the registry does not check that the signer has the power to bind their organization."
    ]
   }
  },
@@ -94,6 +130,7 @@
    "q": "Que se passe-t-il quand on retire un mandat ?",
    "a": [
     "Le mandat s'arrête aussitôt, avec tous les sous-mandats qui en dépendent. C'est définitif.",
+    "En cours de tâche, l'agent demande un jeton pour chaque action, et ce jeton ne dure jamais au-delà de la fin du mandat. Mandat retiré ou arrivé à son terme : l'action suivante n'obtient plus rien.",
     "Un jeton déjà émis reste valable jusqu'à sa fin. Cinq minutes par défaut, trente secondes pour une commande dans le gabarit santé. Pour une action qu'on ne peut pas défaire, celui qui la reçoit revérifie le jeton auprès du registre au moment d'agir.",
     "Retirer un mandat arrête la suite. Cela ne défait pas ce qui est déjà fait."
    ]
@@ -102,6 +139,7 @@
    "q": "What happens when a mandate is revoked?",
    "a": [
     "The mandate stops at once, with every sub-mandate that depends on it. It is final.",
+    "During a task, the agent asks for a token for each action, and that token never lasts beyond the end of the mandate. Once the mandate is revoked or has expired, the next action gets nothing.",
     "A token already issued stays valid until it ends. Five minutes by default, thirty seconds for an order in the healthcare template. For an action that cannot be undone, the receiver re-checks the token with the registry at the moment of acting.",
     "Revoking a mandate stops what comes next. It does not undo what is already done."
    ]
