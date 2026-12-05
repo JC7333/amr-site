@@ -61,11 +61,11 @@
    {
     "name": "issue_action_token",
     "fr": [
-     "<strong>Le verrou.</strong> mandatia se place dans la couche d'émission de jetons. Pas de mandat valide → pas de jeton JWS signé Ed25519 → pas d'action possible. Verrou structurel avant l'acte, pas un audit après. Dans le code open source depuis le 23 avril 2026.",
+     "<strong>Le verrou.</strong> mandatia se place dans la couche d'émission de jetons. Pas de mandat valide → pas de jeton JWS signé Ed25519 → pas d'action possible. Le verrou tient parce que celui qui reçoit l'agent exige l'autorisation ; un logiciel qui accepte tout n'est protégé par aucun registre. Verrou structurel avant l'acte, pas un audit après. Dans le code open source depuis le 23 avril 2026.",
      "Depuis la version {{f:features_version}} (dans le code depuis le {{f:validation_since}}) : le mandat peut exiger qu'une personne valide certaines actions avant leur départ (<code>validation_actions</code>, par exemple l'envoi d'une note). Pour ces actions, pas de jeton sans <code>validated_by</code> (qui a validé) et <code>validated_content_sha256</code> (l'empreinte du texte validé), tous deux scellés dans le jeton. Limite connue : le registre note le valideur que l'agent déclare, il ne l'authentifie pas et ne voit jamais le contenu ; c'est le receveur qui compare ces deux valeurs avec la personne connectée chez lui et avec ce qu'il reçoit."
     ],
     "en": [
-     "<strong>The lock.</strong> mandatia sits in the token issuance layer. No valid mandate → no Ed25519-signed JWS token → no action possible. Structural enforcement before the act, not audit after. In the open-source code since April 23, 2026.",
+     "<strong>The lock.</strong> mandatia sits in the token issuance layer. No valid mandate → no Ed25519-signed JWS token → no action possible. The lock holds because whoever receives the agent requires the authorization; software that accepts everything is protected by no registry. Structural enforcement before the act, not audit after. In the open-source code since April 23, 2026.",
      "Since version {{f:features_version}} (in the code since {{f:validation_since_en}}): the mandate can require a person to validate some actions before they go out (<code>validation_actions</code>, for example sending a note). For those actions, no token without <code>validated_by</code> (who validated) and <code>validated_content_sha256</code> (the hash of the validated text), both sealed into the token. Known limit: the registry records the validator the agent declares, it does not authenticate that person and never sees the content; the receiver compares both values with who is signed in on its side and with what it receives."
     ]
    },
