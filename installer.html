@@ -47,7 +47,7 @@
     <div class="faq"><details id="meme-agent"><summary>Faut-il le même agent que dans la vidéo&nbsp;?</summary><div class="answer"><p>Non. Le registre parle un protocole ouvert, MCP, que plusieurs agents savent utiliser. Cette session a été enregistrée avec Claude Code, celui que j'utilise, et le modèle claude-sonnet-5-5.</p></div></details><details id="combien-de-temps"><summary>Qui installe, et en combien de temps&nbsp;?</summary><div class="answer"><p>Un développeur, ou un agent IA. La page Installer est écrite pour qu'un agent le fasse seul, sans compte ni adresse e-mail. Pendant l'enregistrement, l'agent a déclaré le registre en 36 secondes, puis vérifié qu'il répondait en 9 secondes.</p></div></details></div>
     <div class="prose">
       <h2>1. Lancer le serveur</h2>
-      <p>Il faut <a href="https://docs.astral.sh/uv/">uv</a>. Le paquet PyPI s'appelle «&nbsp;mandatia&nbsp;» (version 0.1.4 au 04/12/2026).</p>
+      <p>Il faut <a href="https://docs.astral.sh/uv/">uv</a>. Le paquet PyPI s'appelle «&nbsp;mandatia&nbsp;» (version 0.1.4 au 06/12/2026).</p>
 <pre><code>uvx mandatia
 
 <span class="c"># le dernier code du dépôt, à la place :</span>
@@ -92,6 +92,21 @@ AMR_PUBLIC_KEY_PATH=/absolute/path/amr_signing_key.pub</code></pre>
       <p>Un exemple exécutable, vérifié par la suite de tests&nbsp;: <code>uv run python examples/quickstart_agent.py</code>.</p>
       <p>Résumés lisibles par machine&nbsp;: <a href="https://github.com/JC7333/amr/blob/main/AGENTS.md">AGENTS.md</a>, <a href="https://github.com/JC7333/amr/blob/main/llms.txt">llms.txt du dépôt</a>, <a href="/llms.txt">llms.txt de ce site</a>, <a href="https://github.com/JC7333/amr#quickstart-for-agents">README</a>.</p>
     </div>
+    <div class="prose">
+      <h2 id="exiger-le-jeton">5. Côté receveur&nbsp;: exiger le jeton avant que l'outil s'exécute</h2>
+      <p>Le registre signe ou refuse. Il ne se tient pas entre l'agent et votre système&nbsp;: un agent qui appelle votre outil sans demander de jeton n'est pas arrêté par le registre. Ce qui l'arrête, c'est votre outil, quand il exige avant d'agir un jeton signé pour cet appel précis.</p>
+      <p>Trois exemples du dépôt font ce contrôle. Ils ne sont pas dans le paquet installé par <code>uvx mandatia</code>&nbsp;: il faut cloner le dépôt. Chacun rejoue sa démonstration sur un registre jetable, et rien ne sort de la machine.</p>
+<pre><code>git clone https://github.com/JC7333/amr.git &amp;&amp; cd amr &amp;&amp; uv sync
+uv run python examples/receiver_gate.py
+uv run python examples/mcp_gateway.py --demo
+uv run python examples/pre_tool_hook.py --demo</code></pre>
+      <ul>
+        <li><strong>Le contrôle à copier</strong> (<code>examples/receiver_gate.py</code>, dans le code depuis le 03/12/2026) enveloppe un outil. Pas de jeton, pas d'appel. La signature est vérifiée hors ligne avec la clé publique du registre, algorithme fixé à EdDSA. Un jeton ne sert qu'une fois. L'empreinte est recalculée sur les arguments mêmes avec lesquels l'outil va tourner. Avant un geste irréversible, le registre est interrogé de nouveau (<code>check_action_token</code>)&nbsp;: un mandat révoqué ou suspendu après l'émission du jeton est refusé à ce moment. Puis un reçu, exécuté ou refusé avec le motif (<code>record_action_receipt</code>).</li>
+        <li><strong>La passerelle MCP</strong> (<code>examples/mcp_gateway.py</code>, dans le code depuis le 05/12/2026) pose ce contrôle devant un serveur MCP que vous faites déjà tourner, sans écrire de code. Une politique JSON liste les outils republiés et leur type d'action&nbsp;; les autres ne sont pas montrés à l'agent. Chaque décision, refus compris, est une ligne de son journal.</li>
+        <li><strong>Le crochet avant l'appel d'outil</strong> (<code>examples/pre_tool_hook.py</code>, même date) sert un agent de codage sur un poste de travail (<code>PreToolUse</code> de Claude Code). Avant chaque appel, il demande au registre local un jeton pour cet appel. Sans jeton, l'appel est bloqué et l'agent voit la raison. Une politique illisible ou une erreur du registre bloque aussi.</li>
+      </ul>
+      <p>Ce qu'ils ne font pas. Ils protègent les seuls outils qu'ils servent&nbsp;: votre serveur ne doit être joignable que par la passerelle. Les jetons déjà utilisés sont gardés en mémoire&nbsp;; après un redémarrage, ou avec plusieurs passerelles, il faut une table partagée. Claude Code exécute l'appel si le crochet ne peut pas démarrer ou dépasse son délai. Le crochet vérifie le mandat du côté de l'agent, il ne remplace pas le contrôle du receveur. Les journaux de la passerelle et du crochet ne sont ni chaînés ni signés&nbsp;; les reçus, eux, entrent dans la chaîne du registre. Le détail&nbsp;: <a href="https://github.com/JC7333/amr/blob/main/docs/receiver-gate.fr.md">le contrôle du receveur</a>, <a href="https://github.com/JC7333/amr/blob/main/docs/mcp-gateway.fr.md">la passerelle et le crochet</a>.</p>
+    </div>
 
     <h2 id="cinq-actions">Cinq demandes, cinq réponses du registre</h2>
     <p class="prose">Un autre exemple, sur un mandat de démonstration signé par sa clinique. La <a href="/demo">session du scribe</a> montre un agent réel&nbsp;; ici, chaque réponse est celle que le registre a rendue au script de démonstration.</p>
@@ -134,7 +149,7 @@ AMR_PUBLIC_KEY_PATH=/absolute/path/amr_signing_key.pub</code></pre>
 <p class="note">Audric BUGNARD, médecin à Aix-les-Bains<br><a href="mailto:audric@mandatia.eu">audric@mandatia.eu</a></p></div>
 <div><h2>Comprendre</h2><ul><li><a href="/#fonctionnement">Fonctionnement</a></li><li><a href="/#questions">Questions</a></li><li><a href="/essentiel">L'essentiel en une page</a></li><li><a href="/pourquoi-autorisation-prospective">Pourquoi autoriser avant</a></li><li><a href="/pour-compliance-officers">Pour les responsables conformité</a></li><li><a href="/cahier-des-charges">Pour un cahier des charges</a></li><li><a href="/ia-agentique-droit-union">L'IA agentique dans le droit de l'Union</a></li><li><a href="/qui-dit-non">Qui dit non à un agent IA ?</a></li></ul></div><div><h2>Utiliser</h2><ul><li><a href="/demo">Une session rejouée</a></li><li><a href="/verifier">Vérifier un mandat</a></li><li><a href="/gabarits">Gabarits</a></li><li><a href="/installer">Installer</a></li><li><a href="/installer#outils">Les 25 outils</a></li><li><a href="https://github.com/JC7333/amr">Code sur GitHub</a></li><li><a href="https://pypi.org/project/mandatia/">Paquet sur PyPI</a></li></ul></div><div><h2>Le site</h2><ul><li><a href="/mentions-legales">Mentions légales</a></li><li><a href="/llms.txt">llms.txt, pour les agents</a></li><li><a href="https://github.com/JC7333/amr-site">Source de ce site</a></li></ul></div>
 </div>
-<p class="legal"><span>Open source, licence Apache-2.0. Ce site ne dépose aucun cookie et ne charge rien chez un tiers.</span><span>Mis à jour le 04/12/2026</span></p>
+<p class="legal"><span>Open source, licence Apache-2.0. Ce site ne dépose aucun cookie et ne charge rien chez un tiers.</span><span>Mis à jour le 06/12/2026</span></p>
 </div></footer>
 </body>
 </html>
