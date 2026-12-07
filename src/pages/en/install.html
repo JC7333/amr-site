@@ -56,6 +56,21 @@ AMR_PUBLIC_KEY_PATH=/absolute/path/amr_signing_key.pub</code></pre>
       <p>A runnable example, checked by the test suite: <code>uv run python examples/quickstart_agent.py</code>.</p>
       <p>Machine-readable summaries: <a href="https://github.com/JC7333/amr/blob/main/AGENTS.md">AGENTS.md</a>, <a href="https://github.com/JC7333/amr/blob/main/llms.txt">the repository's llms.txt</a>, <a href="/llms.txt">this site's llms.txt</a>, <a href="https://github.com/JC7333/amr#quickstart-for-agents">README</a>.</p>
     </div>
+    <div class="prose">
+      <h2 id="require-the-token">5. On the receiver's side: require the token before the tool runs</h2>
+      <p>The registry signs or refuses. It does not stand between the agent and your system: an agent that calls your tool without asking for a token is not stopped by the registry. What stops it is your tool, when it requires, before acting, a token signed for that exact call.</p>
+      <p>Three examples in the repository do this check. They are not in the package that <code>uvx mandatia</code> installs: clone the repository. Each one replays its demonstration on a throw-away registry, and nothing leaves the machine.</p>
+<pre><code>git clone https://github.com/JC7333/amr.git &amp;&amp; cd amr &amp;&amp; uv sync
+uv run python examples/receiver_gate.py
+uv run python examples/mcp_gateway.py --demo
+uv run python examples/pre_tool_hook.py --demo</code></pre>
+      <ul>
+        <li><strong>The check to copy</strong> (<code>examples/receiver_gate.py</code>, in the code since {{f:receiver_gate_since_en}}) wraps a tool. No token, no call. The signature is checked offline with the registry's public key, the algorithm fixed to EdDSA. A token serves once. The hash is rebuilt from the very arguments the tool is about to run with. Before an irreversible act, the registry is asked again (<code>check_action_token</code>): a mandate revoked or suspended after the token was issued is refused at that moment. Then a receipt, executed or refused with the reason (<code>record_action_receipt</code>).</li>
+        <li><strong>The MCP gateway</strong> (<code>examples/mcp_gateway.py</code>, in the code since {{f:gateway_since_en}}) puts this check in front of an MCP server you already run, without writing code. A JSON policy lists the tools it republishes and their action type; the others are not shown to the agent. Every decision, refusals included, is one line of its log.</li>
+        <li><strong>The pre-tool hook</strong> (<code>examples/pre_tool_hook.py</code>, same date) serves a coding agent on a workstation (Claude Code <code>PreToolUse</code>). Before each call, it asks the local registry for a token for that call. No token, and the call is blocked and the agent sees the reason. An unreadable policy or a registry error blocks too.</li>
+      </ul>
+      <p>What they do not do. They protect only the tools they serve: your server must be reachable through the gateway only. Tokens already used are kept in memory; after a restart, or with several gateways, you need a shared table. Claude Code runs the call if the hook cannot start or goes past its timeout. The hook checks the mandate on the agent's side; it does not replace the receiver's check. The gateway and hook logs are neither chained nor signed; the receipts go into the registry's chain. Details: <a href="https://github.com/JC7333/amr/blob/main/docs/receiver-gate.md">the receiver's check</a>, <a href="https://github.com/JC7333/amr/blob/main/docs/mcp-gateway.md">the gateway and the hook</a>.</p>
+    </div>
 
     <h2 id="five-actions">Five requests, five answers of the registry</h2>
     <p class="prose">Another example, on a demonstration mandate signed by its clinic. The <a href="/en/demo">scribe session</a> shows a real agent; here, each answer is the one the registry gave the demonstration script.</p>
