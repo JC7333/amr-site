@@ -166,21 +166,21 @@
    {
     "name": "prepare_registry_timestamp",
     "fr": [
-     "Depuis la version {{f:features_version}} (dans le code depuis le {{f:timestamp_since}}) : un service d'horodatage choisi par l'exploitant (RFC 3161) date l'état du registre. Cet outil calcule une ancre, une empreinte SHA-256 de chaque table du registre, et prépare la demande. mandatia n'appelle aucun service : l'exploitant envoie la demande lui-même, et seule l'empreinte sort du registre. Profil <code>principal</code>, jamais l'agent."
+     "Depuis la version {{f:features_version}} (dans le code depuis le {{f:timestamp_since}}) : un service d'horodatage choisi par l'exploitant (RFC 3161) date l'état du registre. Cet outil calcule une ancre, une empreinte SHA-256 de chaque table du registre, et prépare la demande. mandatia n'appelle aucun service : l'exploitant envoie la demande lui-même, et seule l'empreinte sort du registre. Depuis le {{f:timestamp_suspensions_since}} (pas encore dans la version {{f:pypi_version}} publiée), l'ancre couvre aussi les suspensions et leur levée à deux clés ; un horodatage plus ancien ne les couvre pas. Profil <code>principal</code>, jamais l'agent."
     ],
     "en": [
-     "Since version {{f:features_version}} (in the code since {{f:timestamp_since_en}}): a time-stamping service chosen by the operator (RFC 3161) dates the state of the registry. This tool computes an anchor, a SHA-256 digest of each table of the registry, and prepares the request. mandatia calls no service: the operator sends the request, and only the digest leaves the registry. Profile <code>principal</code>, never the agent."
+     "Since version {{f:features_version}} (in the code since {{f:timestamp_since_en}}): a time-stamping service chosen by the operator (RFC 3161) dates the state of the registry. This tool computes an anchor, a SHA-256 digest of each table of the registry, and prepares the request. mandatia calls no service: the operator sends the request, and only the digest leaves the registry. Since {{f:timestamp_suspensions_since_en}} (not yet in the published version {{f:pypi_version}}), the anchor also covers suspensions and their lifting by two keys; an older timestamp does not cover them. Profile <code>principal</code>, never the agent."
     ]
    },
    {
     "name": "record_registry_timestamp",
     "fr": [
      "Enregistre la réponse du service, seulement si elle date bien cette ancre, si sa signature remonte à une racine que l'exploitant a choisie (<code>AMR_TIMESTAMP_TRUST_ROOTS_PATH</code>) et si le registre contient encore exactement les lignes ancrées. Avec une copie de la base, chacun peut ensuite vérifier que le registre contenait ces lignes, inchangées, à cette date. <code>get_proof</code> montre les horodatages qui couvrent un mandat.",
-     "Limite connue : un horodatage montre l'état du registre à une date. Il ne montre pas que ce que disent les lignes est vrai, ni qui les a écrites. mandatia ne vérifie pas la révocation du certificat du service et ne dit pas si un service est qualifié : cela dépend des racines de confiance choisies. Les lignes écrites après le dernier horodatage ne sont couvertes qu'au suivant."
+     "Limite connue : un horodatage montre l'état du registre à une date. Il ne montre pas que ce que disent les lignes est vrai, ni qui les a écrites. mandatia ne vérifie pas la révocation du certificat du service et ne dit pas si un service est qualifié : cela dépend des racines de confiance choisies. Les lignes écrites après le dernier horodatage ne sont couvertes qu'au suivant. L'ancre est rendue par le client qui appelle l'outil : un horodatage couvre les lignes que son ancre liste, pas forcément toutes, et le Proof Pack montre ce que chaque ancre couvre."
     ],
     "en": [
      "Records the service's response, only if it dates this anchor, if its signature chains to a root the operator chose (<code>AMR_TIMESTAMP_TRUST_ROOTS_PATH</code>) and if the registry still holds exactly the anchored rows. With a copy of the database, anyone can then check that the registry held these rows, unchanged, at that date. <code>get_proof</code> shows the timestamps that cover a mandate.",
-     "Known limit: a timestamp shows the state of the registry at a date. It does not show that what the rows say is true, or who wrote them. mandatia does not check the revocation of the service's certificate and does not say whether a service is qualified: that depends on the trust roots chosen. Rows written after the last timestamp are covered only by the next one."
+     "Known limit: a timestamp shows the state of the registry at a date. It does not show that what the rows say is true, or who wrote them. mandatia does not check the revocation of the service's certificate and does not say whether a service is qualified: that depends on the trust roots chosen. Rows written after the last timestamp are covered only by the next one. The anchor is handed back by the client that calls the tool: a timestamp covers the rows its anchor lists, not necessarily all of them, and the Proof Pack shows what each anchor covers."
     ]
    }
   ]
