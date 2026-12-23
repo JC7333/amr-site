@@ -80,7 +80,7 @@
   "fr": {
    "title": "Agent de service client",
    "teaser": "Accorde un geste commercial jusqu'à 50 €. Ne refuse jamais un remboursement.",
-   "may": ["lire le compte du client et son historique", "répondre à un ticket en disant que la réponse vient d'une IA", "orienter un ticket", "proposer un geste commercial et l'accorder"],
+   "may": ["lire le compte du client et son historique", "répondre à un ticket en disant que la réponse vient d'une IA, et pour le compte de quelle entreprise", "orienter un ticket", "proposer un geste commercial et l'accorder"],
    "never": ["refuser un remboursement ou une réclamation", "résilier un contrat", "fermer un compte", "changer les coordonnées de paiement", "exporter les données du client", "créer un sous-agent"],
    "rules": ["50&nbsp;€ par geste au plus. Un mandat peut baisser ce plafond, jamais le relever.", "Toute décision contre le client est laissée à un humain."],
    "limit": ["Le gabarit ne fixe aucun plafond cumulé par période. Plusieurs gestes peuvent s'additionner, sauf si le mandant en ajoute un.", "mandatia ne lit pas une réponse pour vérifier ce qu'elle dit."]
@@ -88,7 +88,7 @@
   "en": {
    "title": "Customer support agent",
    "teaser": "Grants a commercial gesture up to €50. Never refuses a refund.",
-   "may": ["read the customer's account and history", "answer a ticket saying the answer comes from an AI", "route a ticket", "propose a commercial gesture and grant it"],
+   "may": ["read the customer's account and history", "answer a ticket saying the answer comes from an AI, and on behalf of which business", "route a ticket", "propose a commercial gesture and grant it"],
    "never": ["refuse a refund or a complaint", "terminate a contract", "close an account", "change payment details", "export the customer's data", "create a sub-agent"],
    "rules": ["50&nbsp;€ per gesture at most. A mandate may lower this ceiling, never raise it.", "Every decision against the customer is left to a human."],
    "limit": ["The template sets no cumulative ceiling per period. Several gestures can add up unless the principal adds one.", "mandatia does not read an answer to check what it says."]
