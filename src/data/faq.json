@@ -163,6 +163,25 @@
   }
  },
  {
+  "id": "q-texte",
+  "fr": {
+   "q": "Mon outil prépare un texte que je recopie moi-même. À quoi sert un mandat ?",
+   "a": [
+    "À garder par écrit qui a décidé ce que l'outil peut faire. Pas à l'arrêter. C'est vous qui portez le texte dans le dossier, donc aucun logiciel n'est là pour demander une autorisation à l'outil.",
+    "Cela change quand l'outil agit lui-même dans un autre logiciel. Il lit le dossier, il y classe sa note, il envoie un courrier. À partir de là, le logiciel qui reçoit peut exiger l'autorisation et refuser sans elle. S'il accepte tout, le mandat n'arrête toujours rien.",
+    "C'est une règle de pratique, pas une règle de droit. Elle ne dit rien des autres obligations qui s'appliquent à l'outil. Le détail est dans <a href=\"https://github.com/JC7333/amr/blob/main/docs/scribe-example.fr.md\">l'exemple du scribe</a>."
+   ]
+  },
+  "en": {
+   "q": "My tool drafts a text that I copy across myself. What is a mandate for?",
+   "a": [
+    "To keep a written record of who decided what the tool may do. Not to stop it. You are the one who carries the text into the record, so no software is there to ask the tool for an authorization.",
+    "That changes when the tool itself acts in another piece of software. It reads the record, files its note there, sends a letter. From then on, the software on the receiving side can require the authorization and refuse without it. If it accepts everything, the mandate still stops nothing.",
+    "This is a rule of practice, not a rule of law. It says nothing about the other duties that apply to the tool. The detail is in <a href=\"https://github.com/JC7333/amr/blob/main/docs/scribe-example.md\">the scribe example</a>."
+   ]
+  }
+ },
+ {
   "id": "q-donnees",
   "fr": {
    "q": "Où sont les données ? mandatia voit-il des dossiers de patients ?",
